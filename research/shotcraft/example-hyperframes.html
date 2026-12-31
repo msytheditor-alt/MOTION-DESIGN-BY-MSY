@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, height=720" />
+<title>Launch sequence</title>
+<script src="./vendor/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: #0d0f14; }
+#root { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #0d0f14; color: #f3f5fa; font-family: "Segoe UI", Arial, sans-serif; }
+.layer { position: absolute; inset: 0; }
+#title { display: grid; place-items: center; font-size: 76px; font-weight: 600; letter-spacing: -.04em; }
+.word { position: absolute; left: 640px; top: 360px; font-size: 46px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+#shot { background: #f4f5f8; opacity: 0; }
+#page { position: absolute; left: 0; top: 0; width: 956px; height: 626px; transform-origin: 0 0; }
+.card { position: absolute; width: 300px; height: 190px; padding: 22px; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(20,22,30,.08); }
+.card small { display: block; font-size: 13px; color: #8d95a8; }
+.card b { font-size: 40px; font-weight: 600; letter-spacing: -.03em; color: #12141a; font-variant-numeric: tabular-nums; }
+.bar { margin-top: 26px; height: 8px; border-radius: 4px; background: #eceef3; }
+.bar i { display: block; height: 8px; border-radius: 4px; background: #c9cedb; transform-origin: left; }
+#dark { position: absolute; left: -500px; top: -400px; width: 1956px; height: 1426px; background: #090b10; opacity: 0; }
+#light { position: absolute; inset: 0; overflow: visible; }
+#caption { position: absolute; bottom: 56px; width: 100%; text-align: center; font-size: 32px; font-weight: 600; letter-spacing: -.02em; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="8" data-fps="30" data-width="1280" data-height="720">
+  <div id="words" class="layer"></div>
+  <div id="title" class="layer"><span>Motion, organised.</span></div>
+  <div id="shot" class="layer"><div id="page"></div><p id="caption">One card. The whole story.</p></div>
+</div>
+<script>
+const FPS = 30, clamp = (x) => Math.min(1, Math.max(0, x)), mix = (a, b, t) => a + (b - a) * t;
+// A CSS cubic-bezier as a plain function. GSAP accepts it as an ease, so the CustomEase plugin is not needed.
+const bezier = (x1, y1, x2, y2) => (x) => {
+  if (x <= 0) return 0; if (x >= 1) return 1;
+  let lo = 0, hi = 1, t = x;
+  for (let i = 0; i < 24; i++) { t = (lo + hi) / 2; (3 * (1 - t) ** 2 * t * x1 + 3 * (1 - t) * t * t * x2 + t ** 3 < x) ? (lo = t) : (hi = t); }
+  return 3 * (1 - t) ** 2 * t * y1 + 3 * (1 - t) * t * t * y2 + t ** 3;
+};
+const out = bezier(.22, 1, .36, 1), smooth = bezier(.65, 0, .35, 1), exit = bezier(.7, 0, .84, 0);
+const ramp = (f, start, dur, e = out) => e(clamp((f - start) / dur));
+
+// Build the elements once.
+const WORDS = ["Timeline", "Easing", "Depth", "Springs", "Layers", "Camera", "Rhythm", "Type", "Light", "Blur", "Colour", "Stagger"];
+const words = WORDS.map((w, i) => { const d = document.createElement("div"); d.className = "word"; d.textContent = w; if (i % 4 === 1) d.style.color = "#6f9bff"; document.getElementById("words").append(d); return d; });
+const page = document.getElementById("page"), HERO = 4, at = (i) => ({ x: (i % 3) * 328, y: Math.floor(i / 3) * 218 });
+const order = [0, 1, 2, 3, 5, 6, 7, 8, HERO];                 // the hero comes last, above the dark layer
+order.forEach((i) => {
+  if (i === HERO) page.insertAdjacentHTML("beforeend", '<div id="dark"></div>');
+  const n = 31 + ((i * 17) % 60), h = i === HERO, p = at(i);
+  page.insertAdjacentHTML("beforeend", `<div class="card" ${h ? 'id="hero"' : ""} style="left:${p.x}px;top:${p.y}px"><small>${h ? "This week" : "Report"}</small><b>${h ? "0%" : n + "%"}</b><div class="bar"><i style="width:${h ? 84 : n}%;${h ? "background:#6f9bff" : ""}"></i></div>${h ? '<svg id="light" width="300" height="190"><rect x="1" y="1" width="298" height="188" rx="17" fill="none" stroke="#6f9bff" stroke-width="2" pathLength="1000" stroke-dasharray="160 840" stroke-linecap="round" opacity="0"/></svg>' : ""}</div>`);
+});
+
+// Part 1: everything with a start and an end goes on the paused timeline. Seconds = recipe frames / 30.
+const S = 68, s = (f) => (S + f) / FPS, d = (f) => f / FPS;
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#title span", { opacity: 1, scale: 1, filter: "blur(0px)" }, { opacity: 0, scale: 1.35, filter: "blur(10px)", duration: d(14), ease: exit }, 58 / FPS);
+tl.fromTo("#shot", { opacity: 0 }, { opacity: 1, duration: d(8), ease: out }, s(0));
+gsap.utils.toArray(".card").forEach((c, k) => tl.fromTo(c, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d(16), ease: out }, s(2 + order[k] * 1.5)));
+tl.fromTo("#hero .bar i", { scaleX: 0 }, { scaleX: 1, duration: d(26), ease: out }, s(35));
+tl.fromTo("#dark", { opacity: 0 }, { opacity: .95, duration: d(18), ease: smooth }, s(52));
+tl.fromTo("#hero", { y: 0, scale: 1, boxShadow: "0 0px 0px rgba(0,0,0,0)" }, { y: -8, scale: 1.03, boxShadow: "0 26px 50px rgba(0,0,0,.5)", duration: d(16), ease: out, immediateRender: false }, s(66));
+tl.to("#hero", { y: 0, scale: 1, boxShadow: "0 0px 0px rgba(0,0,0,0)", duration: d(18), ease: smooth }, s(116));
+tl.fromTo("#light rect", { strokeDashoffset: 0 }, { strokeDashoffset: -1000, duration: d(24), ease: "none" }, s(80));
+tl.fromTo("#light rect", { opacity: 0 }, { opacity: 1, duration: d(3), ease: "none" }, s(80));
+tl.to("#light rect", { opacity: 0, duration: d(3), ease: "none" }, s(101));
+tl.fromTo("#caption", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: d(16), ease: out }, s(122));
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+
+// Part 2: per-frame maths. The word tunnel and the crash-zoom camera are functions of the time that is sent.
+const PUSH = 26, HIT = 33;
+const camera = (f) => {
+  const wide = .86 * mix(1, .97, ramp(f, PUSH - 8, 8, smooth));
+  if (f < PUSH) return wide;
+  const settle = f < HIT ? 1 : 1 + .03 * Math.exp(-(f - HIT) / 4) * Math.cos((f - HIT) * .75);
+  return Math.exp(mix(Math.log(wide), Math.log(2.1), ramp(f, PUSH, 7, exit))) * settle * mix(1, .86, ramp(f, 116, 26, smooth));
+};
+const number = document.querySelector("#hero b");
+function draw(time) {
+  const f = time * FPS, gone = ramp(f, 58, 14, exit);
+  words.forEach((el, i) => {
+    const u = (f / 90 + i / words.length) % 1, k = 4400 / (4400 - mix(-7000, 3200, u));
+    const a = i * 2.39996, r = 260 + ((i * 97) % 300), spread = .5 + u * 1.35;
+    const x = Math.cos(a) * r * spread * k, y = Math.sin(a) * r * .62 * spread * k;
+    const o = u < .25 ? u / .25 : u < .6 ? mix(1, .5, (u - .25) / .35) : u < .85 ? mix(.5, .2, (u - .6) / .25) : mix(.2, 0, (u - .85) / .15);
+    const blur = u < .2 ? (.2 - u) * 10 : u > .86 ? (u - .86) * 40 : 0;
+    el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${k})`;
+    el.style.opacity = o * ((x / 460) ** 2 + (y / 110) ** 2 < 1 ? .12 : 1) * (1 - gone);
+    el.style.filter = `blur(${blur}px)`;
+  });
+  const g = f - S, z = camera(g), t = ramp(g, PUSH, 7, exit), p = at(HERO);
+  const v = Math.abs(Math.log(camera(g + .5) / camera(g - .5)));
+  page.style.transform = `translate(${640 - mix(478, p.x + 150, t) * z}px,${360 - mix(313, p.y + 95, t) * z}px) scale(${z})`;
+  page.style.filter = v > .03 ? `blur(${Math.min(5, v * 9)}px)` : "none";
+  number.textContent = Math.round(84 * ramp(g, HIT + 2, 26)) + "%";
+}
+window.addEventListener("hf-seek", (e) => draw(Number(e.detail?.time) || 0));
+draw(0);
+</script>
+</body>
+</html>

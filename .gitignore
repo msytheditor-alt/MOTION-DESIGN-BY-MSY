@@ -1,0 +1,43 @@
+# Installed programs, speech models, downloads and rendered videos (large, or not ours to share)
+/tools/
+/models/
+/downloads/
+/outputs/
+
+# Packages and build output
+node_modules/
+out/
+dist/
+.npm-cache/
+
+# HyperFrames working files (they contain paths from this PC)
+.hyperframes/
+
+# Raw research notes: kept on this PC, summarised in the guide
+/research/notes/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets and personal settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Partial downloads, logs and temporary files
+*.part
+*.tmp
+*.bak
+*.log
+
+# System and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

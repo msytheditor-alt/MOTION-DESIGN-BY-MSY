@@ -1,0 +1,753 @@
+[
+ {
+  "id": "basic-3d-scene",
+  "sees": "A dark card says Frame. with a big faint 01. The camera swings away with motion blur and lines up with a second card, Craft., then rolls to a third, Ship. Titles rise from a mask on arrival. Finally it pulls back to show all three cards hanging at different angles, with the serif line Craft the shot. below.",
+  "how": "Cards have fixed 3D poses; the camera applies the inverse pose: scale(1/s) rotateZ rotateY rotateX translate3d, all negated. Poses: ry -38 card 2, rz 90 card 3, overview s 2.7. Perspective 2600, cards 1240x700. Flights add a 30% sine pull-back (not the last one) and time-sampled motion blur (.5f shutter, up to 8 copies). Unfocused cards blur 7px, fade to .22; 70 dust motes.",
+  "timing": "225f. Flights f36-64, 96-128, 158-190 on bezier(.62,0,.16,1). Stops of 30 to 36f with a 1.5% creep. Titles start 8f before arrival. Overview copy fades from f176, text from f184; last push f196-225.",
+  "use": "Three chapters, steps or benefits, then a summary frame that shows them as one system.",
+  "combine": [
+   {
+    "id": "title-demote-to-label",
+    "why": "chapter title becomes the next scene label"
+   },
+   {
+    "id": "blur-slide",
+    "why": "calm closing line on the overview"
+   }
+  ],
+  "differs": "terminal-3d flies between typing windows with a sideways look; cursor-flyover stays on one flat page. Choose this for title cards with an overview ending.",
+  "keywords": [
+   "3d slides",
+   "camera flies between cards",
+   "prezi style",
+   "impress.js",
+   "chapter cards",
+   "floating cards",
+   "zoom out to overview",
+   "three steps"
+  ],
+  "deps": "_fixtures Polish, Look, Brand (serif font for the last line)",
+  "demo": [
+   "demos/camera/basic-3d-scene/Basic3DScene.tsx"
+  ],
+  "traps": "Camera transforms must be the exact inverse in reverse order, or cards land crooked. Draw cards at native size so text stays sharp.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "crash-zoom-punch",
+  "sees": "A slightly tilted browser window stands on a dark, orange-lit stage; orange brackets close round one card. The camera dives into that card in an instant, its neighbours go dark, and the card moves left. A label, a big figure (-41%) and two short lines rise in the free space on the right, then it holds.",
+  "how": "Interpolates zoom (log scale) and the target's screen position. Elastic: 4% wind-up, push to 2.48, damped cosine rebound to 2.34, tilt 12.5 to 0, then card centre moves to x 640. Impact: .77 to 2.35, dead stop: 1f lime flash outside the card, then near black, shake 14px*exp(-t/1.8), two shock rings, readouts. Stacked sub-frame blur, shutter .55.",
+  "timing": "Elastic 132f: brackets f14-30, wind-up f34-40, side shift f56-78, 1.5% push from f96. Impact 126f: finder hops f4, 10, 20, locks f28-36, wind-up f32-40, shake f46-54, card scan f52-68. Both push f40-46 on (.7,0,.84,0).",
+  "use": "One hard accent: jumping from a full page to the feature that matters.",
+  "combine": [
+   {
+    "id": "reticle-lock-on",
+    "why": "marks the target before the push"
+   },
+   {
+    "id": "split-text-stagger",
+    "why": "headline beside the landed card"
+   }
+  ],
+  "differs": "drone-dive-landing is a longer 3D dive with a soft landing; jump-cut-punch-in has no travel. Use this for a sudden punch on a beat.",
+  "keywords": [
+   "crash zoom",
+   "fast zoom in",
+   "punch in",
+   "snap zoom",
+   "zoom into card",
+   "impact zoom",
+   "sudden close-up"
+  ],
+  "deps": "_textures/live-layout.json plus page screenshots; _fixtures Polish, Look",
+  "demo": [
+   "demos/camera/crash-zoom-punch/CrashZoomReal.tsx",
+   "demos/camera/crash-zoom-punch/CrashImpactReal.tsx"
+  ],
+  "traps": "Low-resolution screenshots go soft at 2.3x: capture at high resolution. For a calm film use about 20f and no rebound.",
+  "fit": "loud",
+  "viewed": "whole clip",
+  "mismatch": "One official id covers two demo files (elastic and impact). The preview shows the elastic one.",
+  "code": "full"
+ },
+ {
+  "id": "cursor-flyover",
+  "sees": "A light dashboard with four modules fades in; the cursor sits in the middle, then heads off as the camera begins to move in. It visits four modules, clicks each, the module reacts, then the camera pulls back to the whole board.",
+  "how": "2400x1500 page moved by 2D scale and translate: overview .66, stops 1.3. Cursor and camera run on separate curves; each click triggers a reaction 1-2f later (bars: spring damping 15, stiffness 190, 1.4f apart). Cursor and ripple are drawn in screen space, always 40px, on a slight arc. SpeedBlur (.09, max 8) on the page; legs 2-4 pull back 8% mid-travel.",
+  "timing": "240f. Intro 22f, scale .62 to .66. Four legs of 44f from f22: cursor 16f on swift, camera 2f later for 20f on bezier(.55,0,.18,1), click at leg+22, reactions about 16f. Pull-back f198-222, then 1% push.",
+  "use": "Dashboard or app tour that shows several features without cutting.",
+  "combine": [
+   {
+    "id": "theme-sweep-toggle",
+    "why": "a last click changes the whole theme"
+   },
+   {
+    "id": "ui-strip-away-outro",
+    "why": "the tour ends on a final button"
+   }
+  ],
+  "differs": "basic-3d-scene uses separate 3D cards; slide-spotlight-pan guides by light. Choose this when the cursor should lead and the UI must respond.",
+  "keywords": [
+   "cursor tour",
+   "mouse moves and clicks",
+   "dashboard walkthrough",
+   "camera follows cursor",
+   "zoom to each feature",
+   "product demo",
+   "screen recording style",
+   "click ripple"
+  ],
+  "deps": "_fixtures Polish, Look, Brand; UI built in code",
+  "demo": [
+   "demos/camera/cursor-flyover/CursorFlyover.tsx"
+  ],
+  "traps": "If camera and cursor share one start and curve they feel glued: keep the 2f offset. Every click needs a visible result.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "The code header calls the camera curve smooth; the code uses bezier(.55,0,.18,1).",
+  "code": "full"
+ },
+ {
+  "id": "multiplane",
+  "sees": "On warm sand, a row of white cards sits between a pale blurred page behind and big blurred pills in front. The title \"Your page, in depth.\" rises word by word while the layers slide left at different speeds. The row stops, and one card lifts and gets an outline and a small label.",
+  "how": "One drive value moves the layers at different speeds: background x.35 (blur 5px, opacity .75), cards x.7 and sharp, front pills x1.4 (blur 7px, opacity .92, SpeedBlur max 10). The title does not move. Cards 440px wide, 500px apart; cards travel 1020px so card 4 stops at x 960, then lifts 14px and scales to 1.035.",
+  "timing": "165f. Drive f6-136 on bezier(.45,0,.18,1), then 4px drift. Small heading f4, title f8, subtitle f26. Hero lift f122-144 on out, ring and tag f128-144 on snappy.",
+  "use": "Calm depth for screenshots or integrations; ends on one chosen feature.",
+  "combine": [
+   {
+    "id": "spotlight-hero-card",
+    "why": "keeps attention on the landed card"
+   },
+   {
+    "id": "blur-slide",
+    "why": "matching soft headline"
+   }
+  ],
+  "differs": "steep-tilt-glide moves along a steep 3D page; carousel-3d is the ring version. This stays flat and is the calmest way to add depth.",
+  "keywords": [
+   "parallax",
+   "layered depth",
+   "2.5d",
+   "sliding cards",
+   "blurred foreground",
+   "depth of field",
+   "side scroll",
+   "horizontal pan",
+   "multiplane camera"
+  ],
+  "deps": "_textures/live-layout.json and page screenshots; _fixtures Polish, Look, Brand",
+  "demo": [
+   "demos/camera/depth-layer-moves/MultiplaneReal.tsx"
+  ],
+  "traps": "All layers must use the same drive value or they slip. Keep front pieces few and away from the text.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "graze-face-tour",
+  "sees": "An extreme low close-up over a pale sidebar whose labels float above the surface, only the middle in focus. It fades into the same kind of view of a navigation area with \"Home\", then of a task list. In each one the floating text settles onto the surface.",
+  "how": "Three oversized UI planes, perspective 1050, origin 50% 46%, tilts rx/ry/rz 12/30/-6, 20/-20/6, 14/28/-5. Camera translates and rolls 2 degrees per segment. Each text block starts 130 to 180px high as a 2D shift (-.34h, -.78h); a blackened, blurred copy is its shadow and shrinks with height. A second render, blurred 15px, is masked outside a moving focus ellipse.",
+  "timing": "150f, three segments of 50f. The next scene fades in over the last 7f of each. Blocks land at 20 to 90% of a segment, in overlapping 17f falls. Camera eases only at the very start and end. Focus moves over 10f around each cut.",
+  "use": "Showing off interface detail and texture before the full product is revealed.",
+  "combine": [
+   {
+    "id": "tilt-reveal",
+    "why": "detail first, then the full page stands up"
+   },
+   {
+    "id": "crane-rise-reveal",
+    "why": "close detail opens into the whole"
+   }
+  ],
+  "differs": "steep-tilt-glide is one long pass over one page at a fixed angle; this is three close-ups with shallow focus.",
+  "keywords": [
+   "macro shot of UI",
+   "low angle",
+   "close-up interface",
+   "shallow depth of field",
+   "skim over screen",
+   "floating text shadow",
+   "camera glides over app",
+   "cinematic UI"
+  ],
+  "deps": "_fixtures Polish, Brand; UI built in code",
+  "demo": [
+   "demos/camera/graze-face-tour/GrazeFaceTour.tsx"
+  ],
+  "traps": "Without the shadow the floating text reads as a plain slide. The scene is rendered twice, so it is heavy to render.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "The card describes a real 3D lift along the surface normal; the code fakes it with a 2D shift and a shadow copy. The card asks for crossfades of 8f or more; the code uses 7f.",
+  "code": "full"
+ },
+ {
+  "id": "tilt-reveal",
+  "sees": "In the dark, a blue glow and a thin bright line; below it a dashboard lies almost flat, only a squashed strip with 12,480 readable. It then starts to stand up toward the viewer. It ends upright, chart line drawing and rows appearing, with a small overshoot.",
+  "how": "Page hinged at its lower edge: rotateX 86 to -2.2 to 0 degrees. One progress value also drives scale 2.5 to .84, hinge y 600 to 976, eye height and perspective 700 to 1500. Page is laid out at the target size with CSS zoom, then an equal rotateX plus scaleY, with vertical blur only while flat. One sheen passes f32-62. SpeedBlur; corner radius 26.",
+  "timing": "120f. Creep 3 degrees f0-20, lift f20-60 on swift (.4,0,.2,1), settle f60-70. Chart draws f38-82, number tiles rise at f42, 46, 50 for 22f each, dot f80. End push 1.8% f70-120.",
+  "use": "First full reveal of a dashboard, website or app.",
+  "combine": [
+   {
+    "id": "graze-face-tour",
+    "why": "close details lead into the reveal"
+   },
+   {
+    "id": "cursor-flyover",
+    "why": "then tour the page"
+   }
+  ],
+  "differs": "overhead-tabletop-drop picks one of several flat pages. Use this for one page standing up.",
+  "keywords": [
+   "page stands up",
+   "screen tilts up",
+   "laptop lid opening",
+   "dashboard reveal",
+   "3d reveal",
+   "flat to upright",
+   "hero product reveal",
+   "perspective tilt"
+  ],
+  "deps": "_fixtures Look, Polish, Brand",
+  "demo": [
+   "demos/camera/overhead-camera-moves/TiltReveal.tsx"
+  ],
+  "traps": "Content must be drawn at good resolution because it starts at 2.5x. Keep the eye point above the flat page, or its back shows and text is upside down. Keep the overshoot at 3 degrees or less.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "Description says -80 degrees and one 43-frame ease-out; code uses 86 degrees, a 20f creep, a 40f in-out lift and a 10f settle.",
+  "code": "full"
+ },
+ {
+  "id": "overhead-tabletop-drop",
+  "sees": "Pale page mock-ups lie on a dark table under overhead lamps. The camera slides along, pauses on the home page while the others go dark, then drops until that page fills the screen. A gold block slides into its storyboard panel.",
+  "how": "rotateX locked at 62 while translateX pans 760 to -360. Then rotateX 62 to -1.6 to .5 to 0, scale 1 to 2.04 to 2 (tiny pull-back first) and translateX to 0 run together. Cards are laid out at 2x and shrunk .5 so the landing is native resolution. Chosen card lifts 16px and its lamp brightens while the side lamps drop to 35%.",
+  "timing": "140f. Pan f0-50, choose f44-60, drop f58-86 on bezier(.36,0,.12,1), scale on (.45,-.18,.12,1), settle f86-94, block f98-118, 1.2% push to the end.",
+  "use": "Choosing one template, page or product out of several.",
+  "combine": [
+   {
+    "id": "page-waterfall-wall",
+    "why": "many pages first, then the chosen one"
+   },
+   {
+    "id": "cursor-flyover",
+    "why": "tour the page after landing"
+   }
+  ],
+  "differs": "tilt-reveal has a single page; drone-dive-landing ends on a card inside a page. This one selects from a row.",
+  "keywords": [
+   "top down desk",
+   "pages on a table",
+   "overhead camera",
+   "pick one page",
+   "drop into page",
+   "tabletop",
+   "papers on desk",
+   "zoom into website"
+  ],
+  "deps": "_fixtures Look, Polish, Brand; serif font stack",
+  "demo": [
+   "demos/camera/overhead-camera-moves/OverheadTabletopDrop.tsx"
+  ],
+  "traps": "Do not change the angle during the pan, or the table stops feeling solid. Lay out at landing size to avoid soft text.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "Card and code comments say a pull-back of about 5% before the drop. The curve in the code gives only about 2%.",
+  "code": "full"
+ },
+ {
+  "id": "exploded-view",
+  "sees": "A light app page lies tilted in space. Its sidebar, top bar, numbers, chart and AI panel lift apart into floating layers, and thin lines lead to name labels on both sides. The layers hang while the view turns slightly, the labels go, everything drops back into one page, and the title \"Built in layers.\" rises at the top left.",
+  "how": "Five UI layers rise in z to 150, 270, 400, 520 and 640px, spring damping 15, stiffness 120. Camera: rotateX 54 to 50, rotateZ -34 to -22, scale .56 to .47 while tall, times a 4% push; perspective 2400. Each layer has a thickness slab and a shadow on the base. A project() helper uses the same matrix to anchor numbered labels.",
+  "timing": "170f. Dip f18, explode from f24, 5f apart; orbit f30-104; labels f52-94, gone by f120; reassemble from f108 in reverse, 3f apart, 14f each, closed at f134 with an 8px thud; sheen f138-162; camera right f132-162, title from f140.",
+  "use": "Explaining what a product is made of, or its feature layers.",
+  "combine": [
+   {
+    "id": "sheen-sweep",
+    "why": "one light pass once the page is whole"
+   },
+   {
+    "id": "tilt-reveal",
+    "why": "page stands up before or after"
+   }
+  ],
+  "differs": "diagram-cascade explains with a diagram; bullet-time-freeze-orbit keeps the UI whole. Choose this to separate a UI into parts.",
+  "keywords": [
+   "exploded view",
+   "layers separate",
+   "UI comes apart",
+   "3d layers",
+   "isometric app",
+   "product anatomy",
+   "floating panels",
+   "reassemble",
+   "layer stack"
+  ],
+  "deps": "_fixtures Look, Polish, Brand; UI layers built separately",
+  "demo": [
+   "demos/camera/space-camera-moves/ExplodedView.tsx"
+  ],
+  "traps": "A flat screenshot cannot be exploded: cut each layer separately. The page goes blank around f19-25 because the 6px dip pushes the layers below the opaque base plate: lower the base too, or keep the dip under 2px.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "drone-dive-landing",
+  "sees": "A dashboard floats almost edge-on above its own shadow and drifts up slightly. The camera then swoops: the page swings up to face us and grows until its upper left part, the sidebar and the main chart card, fills the frame. It lands softly, the surroundings dim a little, and it rests.",
+  "how": "One progress value drives rotateX 72 to 0, scale .42 to 1.35 and translate round the hero card centre, perspective 1400. Ease-in cubic covers 82% of the way, ease-out quint the last 18%. A 2.5% reverse lift comes first. Page starts 150px above a dotted floor; its shadow fades as it lands. Page is laid out at 1.35x to stay sharp. CameraMotionBlur 220 degrees.",
+  "timing": "105f. Pre-lift f4-24, dive f24-49, landing f49-69, focus effect from f63 for 22f; rest after landing for 36f.",
+  "use": "From the big picture to one key number or card.",
+  "combine": [
+   {
+    "id": "spotlight-hero-card",
+    "why": "holds focus after the landing"
+   },
+   {
+    "id": "hit-counter",
+    "why": "number counts once the camera is still"
+   }
+  ],
+  "differs": "crash-zoom-punch is six frames; this takes 45f, is 3D and lands softly. overhead-tabletop-drop lands on a full page.",
+  "keywords": [
+   "drone shot",
+   "dive in",
+   "bird's eye view",
+   "top down zoom",
+   "swoop down",
+   "land on card",
+   "fly into dashboard",
+   "aerial"
+  ],
+  "deps": "@remotion/motion-blur; _fixtures Fixtures (FakeDashboard), Polish",
+  "demo": [
+   "demos/camera/space-camera-moves/DroneDiveLanding.tsx"
+  ],
+  "traps": "Speed drops by more than half at f49, where the eases join. The card wants this as an air-cushion feel, but it can show as a jerk. Motion blur draws the scene 12 times per frame: keep background and grain outside it.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "The card calls it a near-vertical overhead view; rotateX 72 is almost edge-on. It lands centred on the top-left card, about 707x613px on screen, so neighbouring cards stay visible.",
+  "code": "full"
+ },
+ {
+  "id": "steep-tilt-glide",
+  "sees": "A very long app panel stands at a steep angle, like a wall seen from the side. It slides past a fixed camera, first dark then bright, with light trails, while text that hovers over it settles onto the surface and a purple glow grows.",
+  "how": "Fixed camera: perspective 1100, origin 30% 58%, rotateY -60, rotateZ -2, scale .62. Only the panel's local x moves, 60 to -4100. Three trailing copies at 1.6, 3.2 and 4.8f earlier, opacity tied to speed (max .3, .2, .11). Panel is 6200x2400. Text floats 230-280px up with a blurred shadow copy, then drops flat. Dark fog covers the far left side.",
+  "timing": "120f. Glide over the full length on bezier(.3,.12,.72,.9), never fully stopping. Dark cover .7 to .4 to 0 at f0, 18, 44. Text items drop one by one within f4-100, about 31f each on (.5,.05,.6,1); glow f14-70.",
+  "use": "Showing a wide product, long timeline or many features in one pass.",
+  "combine": [
+   {
+    "id": "graze-face-tour",
+    "why": "same low angle, closer details"
+   },
+   {
+    "id": "tilt-reveal",
+    "why": "ends with the page facing the viewer"
+   }
+  ],
+  "differs": "graze-face-tour has three angles and shallow focus; multiplane is flat. Choose this for one unbroken side glide.",
+  "keywords": [
+   "steep angle",
+   "side view of screen",
+   "gliding past UI",
+   "perspective wall",
+   "long panel slide",
+   "speed trail",
+   "tilted website",
+   "cinematic pan"
+  ],
+  "deps": "_fixtures Polish, Brand",
+  "demo": [
+   "demos/camera/steep-tilt-glide/SteepTiltGlide.tsx"
+  ],
+  "traps": "Never animate the angle: only the slide should move. Lower the trail opacity if text looks doubled.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "Code comments are old: they give perspective 1150, origin 24% 62%, rotateY -38 and slide 140 to -2680. The real values are 1100, 30% 58%, -60 and 60 to -4100.",
+  "code": "full"
+ },
+ {
+  "id": "bullet-time-freeze-orbit",
+  "sees": "A dark blue panel floats over a lit floor; bars grow day by day with small sparks while a large counter rolls past 175,000 and slows. Everything then freezes, the camera swings to the side and back, and time restarts to finish the bars.",
+  "how": "Two clocks: a content clock whose speed ramps to 0 and back, and the real clock for the camera. rotateY to -52 plus 3 drift, rotateX -3 to -9, dolly 160px, perspective 1800. Bars, sparks and odometer read the content clock, so spark trails freeze too. Sparks have real z depth for parallax. Value labels pop on spring 200/15.",
+  "timing": "170f. Content slows f40-48, frozen f48-100, speeds up f100-108. Orbit out f46-72 on smooth, drift f72-84, back f84-106 on swift. Light cools from f40. Bars start 5 content-frames apart and grow for 40.",
+  "use": "Holding suspense just before a result or record number.",
+  "combine": [
+   {
+    "id": "hit-counter",
+    "why": "final number lands after time restarts"
+   },
+   {
+    "id": "freeze-annotate",
+    "why": "adds a label while frozen"
+   }
+  ],
+  "differs": "freeze-annotate stops time to explain; this stops time for drama and moves the camera. exploded-view splits the UI.",
+  "keywords": [
+   "bullet time",
+   "matrix effect",
+   "time freeze",
+   "frozen chart",
+   "camera orbits",
+   "pause and rotate",
+   "3d chart",
+   "slow motion",
+   "dramatic stats"
+  ],
+  "deps": "_fixtures Polish, Look, Brand",
+  "demo": [
+   "demos/camera/tension-camera-moves/BulletTimeFreezeOrbit.tsx"
+  ],
+  "traps": "Anything still using the real frame keeps moving and breaks the freeze: drive all content from one clock. Cut the sparks for a calmer look.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "Description says 55 degrees; code reaches 52 and drifts 3 more, so 55 in total.",
+  "code": "full"
+ },
+ {
+  "id": "pull-back-isolation",
+  "sees": "A white card with 99.9% and a green uptime bar fills a light frame; the camera eases back and more cards appear all round. The other cards then go dark by distance and the background turns dark, leaving the glowing card alone.",
+  "how": "Camera container scale 2.2 to .62. It is laid out at 2.2x with CSS zoom and only scaled down, so the close-up stays sharp. Eight sibling cards, ranked by distance, nearest first: each fades to 0 with brightness down to .3, blur up to 5px and scale .97. The background darkens and a rim glow grows on the hero card.",
+  "timing": "150f. Pull-back f0-110 on ease-out cubic; siblings start at f30, 8f apart, 16f each, last gone at f102; background f60-110 and glow f60-100 on in-out quad; still for the last 40f.",
+  "use": "Making one metric, plan or promise stand alone.",
+  "combine": [
+   {
+    "id": "spotlight-hero-card",
+    "why": "another way to keep one card lit"
+   },
+   {
+    "id": "grain-dissolve",
+    "why": "dark field leads into the logo"
+   }
+  ],
+  "differs": "crane-rise-reveal opens up to show more; this opens up and then removes everything else.",
+  "keywords": [
+   "zoom out",
+   "pull back",
+   "isolate one card",
+   "others fade to black",
+   "lonely card",
+   "spotlight metric",
+   "dark background",
+   "focus on number"
+  ],
+  "deps": "_fixtures Fixtures (Card), Polish",
+  "demo": [
+   "demos/camera/tension-camera-moves/PullBackIsolation.tsx"
+  ],
+  "traps": "The hero shrinks to .62, so its number must be large. If all cards fade together the distance effect is lost.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "terminal-3d",
+  "sees": "Three terminal windows hang at different angles over a dark, lit floor. The camera stops at one, a command types itself and result lines slide in; then it pulls back and flies to the next, until all three are done.",
+  "how": "Windows 1180x620 at x -1500, 0, 1520 with rotateY 24, -14, 28; perspective 1800. The camera looks from 9, -8, 10 degrees to the side and -4 of tilt. Flights add a sine pull-back of 1250-1310px so all three show. The floor grid is SVG lines projected with the same camera maths. Windows out of focus blur up to 3px. SpeedBlur 0.14, max 10.",
+  "timing": "246f. Opening push f0-24. Typing starts f8, 94, 184; flights f62-92 and f152-182 on swift; result lines 6f each, 4f apart; spinners turn to ticks after 6f; final READY line pops 14f with overshoot; last 2% push from f222.",
+  "use": "Developer tools: install, run, ship in three commands.",
+  "combine": [
+   {
+    "id": "type-and-filter",
+    "why": "typed command carries on into the UI"
+   },
+   {
+    "id": "brace-expand",
+    "why": "code-style title before or after"
+   }
+  ],
+  "differs": "basic-3d-scene faces each card straight on and ends in an overview; this keeps a side angle and types live.",
+  "keywords": [
+   "terminal window",
+   "command line",
+   "code typing",
+   "3d terminals",
+   "developer tool",
+   "cli demo",
+   "hacker screen",
+   "camera flies between windows",
+   "install command"
+  ],
+  "deps": "_fixtures Polish, Look; monospace font",
+  "demo": [
+   "demos/camera/terminal-3d/Terminal3D.tsx"
+  ],
+  "traps": "Typing while the camera flies cannot be read: start after arrival. Keep commands short.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "The comments say 1240x700 windows, 46px commands, 34px output and 820px pull-back. The code uses 1180x620, 52px, 38px and 1250px.",
+  "code": "full"
+ },
+ {
+  "id": "grain-dissolve",
+  "sees": "On a dark stage with thin corner marks sits { video-shotcraft. Now Live }. The line breaks into boiling grain inside a selection frame with pixel corners, holds as a cloud, then condenses into the larger bold wordmark video-shotcraft, first soft and glowing, then sharp.",
+  "how": "SVG feTurbulence (frequency .9 to 1.3, 2 octaves, seed changing in steps) drives displacement of the text, 0 to 52 and back, plus two-layer bloom. The old line crossfades to the short wordmark while both are noise. 150 sand dots blow out, then get sucked back (ease-in). Hatched frame opens from the centre, one light streak, wordmark scale 1.06 to 1.",
+  "timing": "60f, all set as % of the clip length. Break-up 13-28% (outCubic), frame closes 55-64%, condense 60-71% (inOutCubic), sharpen 68-90%, glow settles 88-100%.",
+  "use": "Turning a launch line into the logo at the end of a dark film.",
+  "combine": [
+   {
+    "id": "pull-back-isolation",
+    "why": "its black field leads into this"
+   },
+   {
+    "id": "sheen-sweep",
+    "why": "one quiet light pass on the finished logo"
+   }
+  ],
+  "differs": "icon-flip-bloom and input-morph-assemble change shape; this changes through noise.",
+  "keywords": [
+   "dissolve to grain",
+   "text turns to dust",
+   "particles",
+   "noise",
+   "sand text",
+   "logo forms from particles",
+   "disintegrate",
+   "static",
+   "glowing wordmark"
+  ],
+  "deps": "_fixtures Motion, Polish, Brand; SVG filters",
+  "demo": [
+   "demos/outro/grain-dissolve/GrainDissolve.tsx"
+  ],
+  "traps": "Keep the per-instance filter ids (useId) or two copies clash. SVG displacement is slow in Safari. A longer composition stretches every phase, so add the hold outside: the clip ends as the logo gets sharp.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "logo-shrink-wordmark-lockup",
+  "sees": "A big glowing violet ring with two gaps spins and shrinks to a small white O, which turns into the brand mark as a thin circle ripples out. The mark moves left, the wordmark appears beside it letter by letter, and a tagline fades in below.",
+  "how": "Outer layer handles x and scale, inner layer the ring rotation (150deg, slowing), so the logo never spins. Ring scale 5.4 to 1 with a 6% settle bump and two ghost copies while fast. Neon arcs crossfade to a white circle, then to the mark. Letters slide 8px with 2.5px blur. Drawn in a 480x270 space, so multiply px by 4.",
+  "timing": "132f. Fractions of the shot: ring shrinks .02-.28 on in-out cubic, heals .10-.28, mark swaps in .24-.32, settle .26-.37, ripple .28-.46, move left .34-.47, letters start .46-.70 (each .10), tagline .72-.86.",
+  "use": "End card with logo, name and tagline.",
+  "combine": [
+   {
+    "id": "ui-strip-away-outro",
+    "why": "clears the UI first"
+   },
+   {
+    "id": "sheen-sweep",
+    "why": "one light pass on the finished lockup"
+   }
+  ],
+  "differs": "icon-flip-bloom flips an icon into the logo; this builds icon, name and tagline from a ring. Best for a round mark.",
+  "keywords": [
+   "logo reveal",
+   "end card",
+   "ring shrinks",
+   "logo and name",
+   "tagline",
+   "spinning circle",
+   "neon ring",
+   "brand outro",
+   "lockup",
+   "logo animation"
+  ],
+  "deps": "_fixtures Motion (DesignStage), Polish, Brand",
+  "demo": [
+   "demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx"
+  ],
+  "traps": "The left shift depends on the measured name width (172px): measure again for your name and font. Swap neon for a plain white ring in calm films.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "Description says the white O slides left; in the clip the O becomes the brand mark before it moves.",
+  "code": "full"
+ },
+ {
+  "id": "neon-triple-marquee",
+  "sees": "On a dark brick wall seen at an angle, three rows of neon outline letters flicker on: FRAME in cyan, CRAFT in pink, SHIP in amber. The rows scroll while only one at a time is lit, taking turns. Then they switch off and the wall is dark.",
+  "how": "Three repeated text rows on a wall in perspective 1700, rotateY -17 to -9 over the whole clip. Rows scroll at constant speed (9, 11, 9 px per frame), alternating direction. Each tube has a dim glass state, a coloured stroke with three drop-shadow glows and a near-white core. Light spills on the wall; the wet floor mirrors only the bottom row.",
+  "timing": "150f. Power-on f0-18, rows 5f apart with a 6f flicker; from f18 a 42f cycle, one row starts every 14f and stays lit 16f (2f overlap); power-off f124-142, 6f apart; dim glass hold to f150.",
+  "use": "Loud recap of three words for nightlife, music or gaming.",
+  "combine": [
+   {
+    "id": "trailer-bumper",
+    "why": "same high-energy trailer tone"
+   },
+   {
+    "id": "logo-shrink-wordmark-lockup",
+    "why": "neon ring continues into the logo"
+   }
+  ],
+  "differs": "neon-frame-forerun is about a neon frame, not text; word-relay-geometry shows three words calmly. Choose this only for a real neon look.",
+  "keywords": [
+   "neon sign",
+   "scrolling text",
+   "marquee",
+   "neon letters",
+   "ticker",
+   "flickering lights",
+   "night club",
+   "brick wall",
+   "retro neon",
+   "three words"
+  ],
+  "deps": "_fixtures Polish, Look; condensed bold font (Avenir Next Condensed, macOS)",
+  "demo": [
+   "demos/outro/neon-triple-marquee/NeonTripleMarquee.tsx"
+  ],
+  "traps": "Word widths are measured on a canvas and cached, so load the font before the first frame or the spacing is wrong. Without a DOM the width is only a guess. Flicker can trouble sensitive viewers.",
+  "fit": "loud",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "outro-group-photo-launch",
+  "sees": "A pale app page blurs and fades; a nav bar, cards, paper strips, a search bar and stats fly in with streaks from all sides and rest slightly tilted round an empty centre. The wordmark, a line and a tagline then land in the middle with light and gold dust, and it fades out.",
+  "how": "Nine screenshot pieces, each with its own offset (up to 500px), scale .48-.9 and tilt up to 5 degrees, doubled in flight. Page behind blurs to 14px. Crane: perspective 1400, rotateX 4 to 0, scale 1.06 to 1, then a slow push. SpeedBlur. Logo letters drop from scale 1.35 with blur; pieces dim 12%. Light sweep, stage light, 20 dust motes, 6 bokeh dots.",
+  "timing": "145f. Pieces start f4-28, 3f apart, 12f each on (.34,1.4,.44,1). Crane f0-40. Logo mark f38, letters from f42, 1.8f apart, 8f each, done f75. Pieces step back f42-50, line f58-70, tagline f68-80, fade-out over the last 12f.",
+  "use": "Final frame that gathers everything the film has shown.",
+  "combine": [
+   {
+    "id": "cast-ensemble",
+    "why": "another gathering of product parts"
+   },
+   {
+    "id": "blur-slide",
+    "why": "soft tagline under the wordmark"
+   }
+  ],
+  "differs": "ui-strip-away-outro removes the UI to reach the logo; this collects it round the logo.",
+  "keywords": [
+   "everything flies in",
+   "group photo",
+   "features around logo",
+   "collage ending",
+   "launch finale",
+   "floating cards around title",
+   "recap ending",
+   "gold dust"
+  ],
+  "deps": "_textures screenshots and live-layout.json; _fixtures PageCam2D, Polish, Brand",
+  "demo": [
+   "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+  ],
+  "traps": "The code overshoots every piece: use a plain ease-out for a premium look. Keep the centre free for the logo. Letter spacing breathes at f62-66, before the last letters land at f75: move it later for a long name.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "Card gives stage light 0.5 then 0.25; code uses 0.55 then 0.32. The code header mentions a landing glow, but the code only tightens the shadow and squashes 1.5%.",
+  "code": "full"
+ },
+ {
+  "id": "ui-strip-away-outro",
+  "sees": "The cursor clicks Publish in an editor; panels, cards and toolbar leave in layers and the screen goes near-black. Only the button remains, glides to the centre and grows, then fades as the logo and name take its place.",
+  "how": "Six UI layers each move 40-140px in their own direction, fade and blur to 7px. Background goes to #0b0c10. Button moves from top right to 960,540 and scales to 1.5; press spring 220/12. Logo spring 90/14 from .86, wordmark 3f later.",
+  "timing": "144f. Click f34; layers 4f apart, 14f each on ease-in quad; background 20f; button 18f in-out cubic; button fades f86-98; logo from f96; hold at least 1s.",
+  "use": "Closing a demo on its last action: Publish, Ship, Send, Done.",
+  "combine": [
+   {
+    "id": "cursor-flyover",
+    "why": "product tour before the final click"
+   },
+   {
+    "id": "logo-shrink-wordmark-lockup",
+    "why": "fuller logo ending after the clear-out"
+   }
+  ],
+  "differs": "input-morph-assemble turns the control into the logo; here the button only hands over. outro-group-photo-launch does the opposite.",
+  "keywords": [
+   "interface disappears",
+   "UI fades away",
+   "only button left",
+   "publish button",
+   "clean ending",
+   "strip away",
+   "end on logo",
+   "minimal outro",
+   "click to finish"
+  ],
+  "deps": "_fixtures Fixtures, Polish, Brand; UI built in separate layers",
+  "demo": [
+   "demos/outro/ui-strip-away-outro/UiStripAwayOutro.tsx"
+  ],
+  "traps": "Ease-out exits seem to float: use ease-in. A black gap over 20f feels like the end.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "Card says background #111110, code uses #0b0c10. Card asks for outward exits, but the code moves the right properties panel 90px left.",
+  "code": "full"
+ },
+ {
+  "id": "icon-flip-bloom",
+  "sees": "A smiling laptop icon pops in, rocks twice, then turns thin like a coin seen from the side. At its thinnest it becomes the brand mark, which opens out, its amber cut slices in, and the mark moves left as the name appears.",
+  "how": "Icon scaleX 1 to .04, swap, then the mark goes .04 to 1 on spring 130/11, mass .9. Entry spring 140/13, mass .8; rock 0, -12, 14, -18, 0. Ghost copies and up to 5px blur at the flip. Mark 300px, moves x -471; letters lose 14px blur.",
+  "timing": "130f. Rock f12-34 on in-out sine (-12, 14, -18); flip f34-46 on ease-in cubic; mark opens f46; amber cut f53 (spring 170/16); mark shifts f64-82 on ease-out cubic; letters from f66, 2.6f apart, 12f each, done about f114.",
+  "use": "App icon or product symbol turning into the company logo.",
+  "combine": [
+   {
+    "id": "contact-shadow-lift",
+    "why": "gives the icon weight before the flip"
+   },
+   {
+    "id": "sheen-sweep",
+    "why": "one light pass on the finished logo"
+   }
+  ],
+  "differs": "input-morph-assemble starts from a real UI field and builds the mark in parts; this is a simple coin flip.",
+  "keywords": [
+   "icon flips into logo",
+   "coin flip",
+   "logo reveal",
+   "icon morph",
+   "app icon to logo",
+   "spin and change",
+   "wobble icon",
+   "brand transformation"
+  ],
+  "deps": "_fixtures Fixtures, Polish, Brand (logo as SVG)",
+  "demo": [
+   "demos/outro/ui-to-brand-morph/IconFlipBloomLogo.tsx"
+  ],
+  "traps": "Swap only at the thinnest frame or both pictures show. Bouncy spring: use damping about 20 and skip the rocking for a calm look.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "The comments say swings of -10 and +14 and letters finished by f100; the code swings -12, 14, -18 and finishes near f114.",
+  "code": "full"
+ },
+ {
+  "id": "input-morph-assemble",
+  "sees": "The cursor clicks send in a chat box; the text flies off, near-black ink spreads from the button, and the box shrinks into an upright bar. Dashed outlines appear and the other logo parts drop into them. The finished mark moves left and the name comes in.",
+  "how": "One spring (95/15) drives x, y, width, height and radius from 1040x132 r34 to about 89x330 r0. The fill spreads as a circle from the send button. Three parts drop 760px on spring 120/13, mass .9, into guides drawn 10f earlier. At f108 the bars are swapped for one single logo path, so no seams show. Mark scales to .7 and moves -466px.",
+  "timing": "168f. Click f20, text leaves f21-32, fill f28-40, morph f30-60, parts at f58, 72, 86, shift f108-128 on swift, name letters f114-151, tagline words f130-161. Only about 7f are fully still.",
+  "use": "AI, chat or search product whose input box becomes the brand.",
+  "combine": [
+   {
+    "id": "glass-pill-dictation-typing",
+    "why": "typed prompt before the send click"
+   },
+   {
+    "id": "voice-waveform-live",
+    "why": "spoken input before the box closes"
+   }
+  ],
+  "differs": "icon-flip-bloom flips one picture into another; this keeps the same object on screen. Choose it for a mark made of simple bars.",
+  "keywords": [
+   "input becomes logo",
+   "search bar morph",
+   "chat box to logo",
+   "shape morph",
+   "logo builds from parts",
+   "send button",
+   "blueprint outlines",
+   "assemble logo",
+   "ai prompt box"
+  ],
+  "deps": "_fixtures Polish, Look, Brand (MARK_PATHS: logo split into parts)",
+  "demo": [
+   "demos/outro/ui-to-brand-morph/InputMorphsIntoLogo.tsx"
+  ],
+  "traps": "Works only if one logo part is a simple bar; 3-4 parts at most. Damping about 19 removes the bounce.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "A code comment says blue spreads from the button; the fill is near-black ink. Comments say the text is done by f140; the code runs to about f161.",
+  "code": "full"
+ }
+]

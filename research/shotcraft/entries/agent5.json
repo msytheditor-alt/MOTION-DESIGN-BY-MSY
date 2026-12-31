@@ -1,0 +1,723 @@
+[
+ {
+  "id": "brand-ink-open",
+  "sees": "On warm paper white a small gold cross-hair draws itself. The serif wordmark prints below it letter by letter, each letter landing from large and blurred to sharp, with short gold glints under them. A tiny spaced subtitle types on with a block cursor. The lockup rests, then lifts slightly, shrinks and fades.",
+  "how": "SVG strokes drawn with dashoffset make the cross-hair. Each letter goes from scale 1.6 to 1 (origin centre bottom) with blur 6px to 0, opacity, and an amber glint under it. Subtitle is a character count per frame. Exit moves the whole lockup up 40px, minus 12% scale, fade.",
+  "timing": "104f in the code. Cross-hair: vertical line 0-9, horizontal 8-18, both fade 24-34. Letter i starts at 10+3i, 12f each on (.2,.7,.25,1). Subtitle from f28 at 0.7f per character, complete title still about f64-97. Exit 97-104.",
+  "use": "Quiet first shot of a brand or product film, before any interface is shown.",
+  "combine": [
+   {
+    "id": "crane-rise-reveal",
+    "why": "calm name first, then the product"
+   },
+   {
+    "id": "ui-strip-away-outro",
+    "why": "brand closes the film as it opened"
+   },
+   {
+    "id": "spotlight-hero-card",
+    "why": "handover from name to one feature"
+   }
+  ],
+  "differs": "letterspace-materialize draws the letters as strokes; blur-slide is a plain sentence entrance. Choose this one for a printed, paper feel with a serif name.",
+  "keywords": [
+   "logo intro",
+   "brand name appears letter by letter",
+   "letterpress",
+   "ink stamp",
+   "elegant opening",
+   "crosshair",
+   "paper background",
+   "minimal title"
+  ],
+  "deps": "_fixtures/Brand only; a serif font",
+  "demo": [
+   "demos/typography/brand-ink-open/BrandInkOpen.tsx"
+  ],
+  "traps": "Hold under 1 second reads as rushed: keep 30f. Cross-hair must fade out or it competes with the name.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "Demo sits in the typography folder although the category is opening. The code's own comment gives an older, shorter hold (46-76); the running code holds until f97.",
+  "code": "full"
+ },
+ {
+  "id": "crane-rise-reveal",
+  "sees": "A tight view of a white data table with one blue highlighted row. The camera pulls back and up until the whole dashboard stands in the frame with a margin, while a big total counts up. Last, that row's bar fills and its status changes from Rendering to Rendered. It rests.",
+  "how": "One camera progress drives scale 3.0 to 1 and the focus point together. Other rows go 38% to 100%. Each off-screen row gets a soft colour wash when the camera edge passes it, drawn outside the motion blur. Header number counts along, dot grid moves at .35. CameraMotionBlur (shutter 150) only for the fast part. Chip change on spring damping 16, stiffness 190.",
+  "timing": "165f. Hold 24f with a 1.5% push, rise 102f on bezier(.2,0,.25,1), landing and rest 39f. Rows brighten f22-50. Wash 3f in, then 18f out from 6f after the start. Motion blur f26-63. Chip flips f134, tick done f148.",
+  "use": "From one detail to the full product: dashboards, trackers, admin tools.",
+  "combine": [
+   {
+    "id": "brand-ink-open",
+    "why": "name first, then the reveal"
+   },
+   {
+    "id": "spotlight-hero-card",
+    "why": "after the overview, pick one card"
+   },
+   {
+    "id": "value-stagger-gradient",
+    "why": "figures arrive once the page is wide"
+   }
+  ],
+  "differs": "pull-back-isolation isolates the subject; drone-dive-landing goes the other way, in. Use this to go from one row to the entire screen.",
+  "keywords": [
+   "zoom out reveal",
+   "pull back camera",
+   "start close on one row",
+   "reveal full dashboard",
+   "crane shot",
+   "camera rises",
+   "big picture reveal"
+  ],
+  "deps": "@remotion/motion-blur; shared _fixtures: Polish, Look, Brand",
+  "demo": [
+   "demos/opening/crane-rise-reveal/CraneRiseReveal.tsx"
+  ],
+  "traps": "Under 80f the row wash cannot keep up, over 130f drags. On white, brightening is invisible: darken or tint instead.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "Card gives start scale 3.0 in values and 3.2 in its traps; code uses 3.0. Card asks 30f still; only about 17f are left after the chip finishes.",
+  "code": "full"
+ },
+ {
+  "id": "dataviz-landscape-open",
+  "sees": "In the dark, one green stream of light runs toward the horizon like a road; thinner streams then join it from the sides. Small labels hover over the lines while the camera glides slowly forward. A two-line title, \"Every shot, one film.\", rises at the top left and it settles.",
+  "how": "Hand-written perspective projection (no 3D library): focal length 1100, camera height 220, horizon y 420. A sine-curved main path plus 11 bezier branches are projected per frame; width and fog follow depth, and near lines go to an 11px blur layer. Vanishing point about one third from the right (x 1279). Labels appear with a 6px blur to 0.",
+  "timing": "180f. Main line 0-36. Branches start f4 to f47, 3-5f apart, 34f each. Six labels f44-96. Title from f104, settled about f146; end glow 118-168. Camera travels 950 units on bezier(.3,.3,.55,1): steady start, slow stop.",
+  "use": "Mood opening for data, finance, AI or infrastructure brands. Once per film.",
+  "combine": [
+   {
+    "id": "text-column-converge",
+    "why": "many sources, then the message"
+   },
+   {
+    "id": "bezier-source-converge-merge",
+    "why": "same idea explained with real sources"
+   },
+   {
+    "id": "brand-ink-open",
+    "why": "light resolves to the name"
+   }
+  ],
+  "differs": "bezier-source-converge-merge is a flat diagram with sources; flyline-arc links points. Choose this for atmosphere, not explanation.",
+  "keywords": [
+   "data landscape",
+   "glowing lines",
+   "light streams",
+   "flowing data",
+   "rivers of light",
+   "futuristic data intro",
+   "lines merging",
+   "dark cinematic opening"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand",
+  "demo": [
+   "demos/opening/dataviz-landscape-open/DatavizLandscapeOpen.tsx"
+  ],
+  "traps": "Heavy to redraw live on a web page: use it as rendered video. It is a backdrop, so do not ask viewers to read data in it.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "Code comment says branches grow over f8-70, 4-6f each; the code runs f4-81, 34f each.",
+  "code": "full"
+ },
+ {
+  "id": "fracture",
+  "sees": "On a dark empty stage 25 blue tiles tumble in from different depths and lock into one poster with a logo, from the centre outward. It rests for about a second, then every tile flies off while spinning and the stage is empty again.",
+  "how": "5x5 tiles, each a crop of one 380x230 poster, perspective 900, all in a 480x270 design space scaled up. Seeded start offsets up to 450/300/490px and 180 degrees on three axes. Delay = ring distance x .045. A 2.5 degree damped wobble marks landing. Exit pushes tiles out with up to 150 degrees extra spin. Tiles darken as they turn. CameraMotionBlur only in flight.",
+  "timing": "156f. Gather f0-81 on bezier(.42,0,.3,1), 53f per tile, centre first, corners last. Text lights f65-81. Hold to f108 with a 3% push. Exit f108-150, 28f per tile, cubic ease-in.",
+  "use": "Loud poster or event reveal on a strong music hit.",
+  "combine": [
+   {
+    "id": "trailer-bumper",
+    "why": "fast hook before the poster forms"
+   },
+   {
+    "id": "flash-cut",
+    "why": "hard exit into the next shot"
+   }
+  ],
+  "differs": "drift-assembly brings parts together gently; exploded-view separates parts with meaning. Choose those for a calm film, this for an explosion.",
+  "keywords": [
+   "shatter",
+   "broken pieces come together",
+   "explode",
+   "flying tiles",
+   "puzzle assembles",
+   "fragments",
+   "mosaic explosion",
+   "3d shards"
+  ],
+  "deps": "@remotion/motion-blur; shared _fixtures: Motion, Polish, Brand",
+  "demo": [
+   "demos/opening/fracture/Fracture.tsx"
+  ],
+  "traps": "Tiles that exit too late stay stuck at the frame edge: finish by t=.97. Never fade them out; move them off. Keep the logo off the seams.",
+  "fit": "loud",
+  "viewed": "whole clip",
+  "mismatch": "Card text and code use bezier(.42,0,.3,1) for landing; the card's table says inOutCubic. The card gives exit distance as 620-880px; the code uses that sideways but 470-690px vertically.",
+  "code": "full"
+ },
+ {
+  "id": "icon-field-colorize",
+  "sees": "On a dark warm stage small grey icon tiles pop up from the centre outward until they fill the screen. After a pause, waves of colour run down the rows, amber at the top to red at the bottom. Then the centre darkens and a title rises there.",
+  "how": "170 key-like tiles of 66px on a 108x106 grid, alternate rows shifted half a cell. They appear from the centre outwards with seeded noise: scale .6, 1.06, 1, 10px rise. Four colour waves (gold, amber, orange, coral) start from rows 0, 3, 5, 8 and run down. Each tile is wiped top to bottom with clip-path inset, 1.22 pop, then a white flash and glow.",
+  "timing": "170f. Entry: 10 batches 4.4f apart, starts to about f45. Dim 12% f56-66. Waves start f66, 72, 78, 84: 1.4f per row, .25f per column, 4f per tile, done about f95. Dark veil f118-140, title from f124.",
+  "use": "Show the breadth of features, apps or integrations, then brand it in one move.",
+  "combine": [
+   {
+    "id": "integration-hub-map",
+    "why": "from many icons to how they connect"
+   },
+   {
+    "id": "logo-shrink-wordmark-lockup",
+    "why": "coloured field gives way to the name"
+   },
+   {
+    "id": "bento-light-up",
+    "why": "next: the few features that matter"
+   }
+  ],
+  "differs": "chip-grid-single-select-blackout picks one out of many; bento-light-up lights a few large cards. Use this for sheer number.",
+  "keywords": [
+   "icon grid",
+   "app icons light up",
+   "grey to color",
+   "wave of color",
+   "many features",
+   "integrations wall",
+   "icons fill the screen"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand",
+  "demo": [
+   "demos/opening/icon-field-colorize/IconFieldColorize.tsx"
+  ],
+  "traps": "Fading colour in looks muddy on dark: wipe it. All rows in one frame reads as a swapped picture. Calmer: one colour, no pop.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "Card header says a rest of about 10f, its text and the code comment say 18f.",
+  "code": "full"
+ },
+ {
+  "id": "letterspace-materialize",
+  "sees": "A violet dusk landscape over still water. Tiny white marks appear across the sky at the same moment and grow into one widely spaced wordmark, all letters finishing together, with a soft glow and a faint reflection. Then stillness.",
+  "how": "Every letter is one stroke path with pathLength 1, drawn by dash offset from the same progress on bezier(.5,0,.3,1), no stagger. Thin 5.5px lines, 30px gaps. Glow rises in the last 30% of the drawing and falls after it. Faint mirrored copy in the water. The word stays still while the vector dusk scene pushes in slowly: far 1.02, near 1.035.",
+  "timing": "105f. Rest 16f, drawing f16-68 with no stagger, glow falls f68-82, final hold 37f.",
+  "use": "Premium brand opening, calm trailer title, chapter card.",
+  "combine": [
+   {
+    "id": "text-as-mask",
+    "why": "name first, then a window to the product"
+   },
+   {
+    "id": "crane-rise-reveal",
+    "why": "slow name, slow camera"
+   },
+   {
+    "id": "sheen-sweep",
+    "why": "one light pass on the next card"
+   }
+  ],
+  "differs": "draw-svg-trace traces a drawing or logo; brand-ink-open prints letters one by one. Use this when the name should appear as one object.",
+  "keywords": [
+   "logo draws itself",
+   "wide spaced letters",
+   "cinematic title",
+   "handwriting letters",
+   "elegant wordmark",
+   "letters grow",
+   "sunset title"
+  ],
+  "deps": "shared _fixtures: Polish; letter paths must be redrawn for your own name",
+  "demo": [
+   "demos/opening/letterspace-materialize/LetterspaceMaterialize.tsx"
+  ],
+  "traps": "Staggering the letters was rejected by the author: a name is one object. Needs stroke paths, not a normal font.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "magician-card-flourish",
+  "sees": "A blue starburst flashes on black and a tiny card leaves it, spinning along an arc toward the viewer. It stops facing front and nearly fills the height. A sheen crosses it once and a headline rises on the right.",
+  "how": "Card flies from scale about .10 with true perspective scale F/(F+z), F 900, z 14000 to 0, on an arc (470px right, 230px up) back to x 700. Spins 13 whole turns around its diagonal axis with rotate3d, perspective 1300x1.72. Final scale 1.72. CameraMotionBlur (shutter 150, 7 samples) wraps only the flight. Sheen is a clipped screen-blend band.",
+  "timing": "156f. Flash 0-9 (tail to 12), flight 9-57 with slow first 7f, freeze at f57 without bounce, light pulse 57-79, sheen 65-91, headline 67/74, subline 86, then hold.",
+  "use": "Showy launch of a card, ticket, pass or collectible.",
+  "combine": [
+   {
+    "id": "sheen-sweep",
+    "why": "same card, one calm light pass"
+   },
+   {
+    "id": "paparazzi-flash",
+    "why": "award mood after the freeze"
+   }
+  ],
+  "differs": "card-flip-reveal turns once with meaning; tilt-reveal is quieter still. Choose this only when a trick is wanted.",
+  "keywords": [
+   "magic trick",
+   "spinning card",
+   "card flies at camera",
+   "starburst flash",
+   "blue light burst",
+   "card throw",
+   "trading card reveal"
+  ],
+  "deps": "@remotion/motion-blur; shared _fixtures: Polish, Look, Brand",
+  "demo": [
+   "demos/opening/magician-card-flourish/MagicianCardFlourish.tsx"
+  ],
+  "traps": "Turns must be a whole number or the card stops at an angle. Lay the card out at final size or the text is soft. Stop dead, no bounce.",
+  "fit": "loud",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "orbit-ring-title-open",
+  "sees": "Eight dark product cards spread from the centre into a wide oval ring and circle slowly while their contents start to play. In the middle a headline (in Chinese in the clip) sharpens letter by letter and a lime marker block sweeps over the key phrase.",
+  "how": "Cards 400x225 on an ellipse 720x380, constant .3 rad/s, never tilted. sin(angle) drives depth: scale +/-12%, z-order, blur up to 1.6px, dimming. Remotion Freeze holds card content. Letters: blur size/6 to 0, drop in the first third. Marker block grows by scaleX on spring damping 20, stiffness 190; two clipped text copies flip the letter colour at its edge.",
+  "timing": "150f. Ring .62 to 1 in 24f, card content plays from f24. Line 1 letters from f10, 1f apart; line 2 from f18, 2f apart, clear by f58. Marker from f50, settled about f64. Small line 60-76. Push 2.5% from f40.",
+  "use": "Opening for a gallery, template library, multi-feature app or agency reel.",
+  "combine": [
+   {
+    "id": "title-demote-to-label",
+    "why": "headline becomes a label for what follows"
+   },
+   {
+    "id": "spotlight-hero-card",
+    "why": "from all cards to one"
+   },
+   {
+    "id": "mosaic-reframe",
+    "why": "ring gives way to an ordered layout"
+   }
+  ],
+  "differs": "carousel-3d makes the cards the content and steps through them; here they are the backdrop of a title.",
+  "keywords": [
+   "cards circling a title",
+   "orbit",
+   "rotating ring of videos",
+   "carousel around text",
+   "showreel intro",
+   "floating cards",
+   "highlighted headline"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand; Freeze from remotion; custom card contents",
+  "demo": [
+   "demos/opening/orbit-ring-title-open/OrbitRingTitleOpen.tsx"
+  ],
+  "traps": "Faster than .5 rad/s strobes; more than 15% depth scale becomes a tunnel. Replace the neon marker with weight or brand colour.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "An exit at f118 exists in the code but is switched off (HANDOFF_EXIT = false).",
+  "code": "full"
+ },
+ {
+  "id": "spotlight-hero-card",
+  "sees": "A page lies in the dark. A soft round light visits a few cards and settles on one. The camera moves in at an angle and the card lifts off the page, brightly lit, with a thin warm light running along its edge. A headline appears beside it and a yellow marker block sweeps over its second line. At the end the card sinks back slightly and rests.",
+  "how": "Page darkened .90-.94 with multiply; after the lock, a card-shaped soft hole in page space. PageCam2D: zoom .8 to 2.6, rotateY 34, rotateX 8, rotateZ 2, perspective 1200, then locked. Card lifts translateZ 110px on bezier(.2,1.25,.3,1); 4px float, 40f period; press .997 just before landing. Shadow is a separate box-shadow that grows with height. A 3D note uses the same camera.",
+  "timing": "172f. Lamp on f1-6. Light rests 6f at each of 3 stops, 3f moves, locks f34. Camera f40-58. Lift f56-66, float 58f, edge light f68-82 then weaker f88-108, note f70, re-seat f124-142, 30f hold.",
+  "use": "Point at one feature on a real page: the hero feature of a launch film.",
+  "combine": [
+   {
+    "id": "crane-rise-reveal",
+    "why": "overview first, then this one card"
+   },
+   {
+    "id": "sheen-sweep",
+    "why": "alternative light, not both at once"
+   },
+   {
+    "id": "title-demote-to-label",
+    "why": "name the feature beside it"
+   }
+  ],
+  "differs": "corner-spotlight-reveal and spotlight-sweep light a whole surface; contact-shadow-lift only lifts. Use this for the full arc on one card.",
+  "keywords": [
+   "spotlight on a card",
+   "dark page one card lit",
+   "card lifts",
+   "glowing border",
+   "focus on one feature",
+   "camera pushes in",
+   "highlight feature"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand, PageCam2D; page screenshot and _textures/live-layout.json with card positions",
+  "demo": [
+   "demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx"
+  ],
+  "traps": "Glints on every card were rejected: one hero only. No slow zoom in the hold. On the web use rotateY 8-14, not 34.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "Card says 2-3f pauses at each light stop; the code does the reverse: 6f rests with 3f moves.",
+  "code": "full"
+ },
+ {
+  "id": "stroke-segment-build",
+  "sees": "On a dark wall, separate pink neon tube pieces flicker on in a scrambled order and make no sense yet. After a short silence the last pieces strike and the word SHIP is suddenly readable, with a surge of light and a long rest.",
+  "how": "The word is cut into 16 stroke segments, started from a fixed ORDER list; unlit ones are not rendered. Each flickers through opacity 0, 1, .12, .95, .4, 1, then rests at .58 with a 3.5% hum. The last three are the key pieces. At the reveal all go to 1 and surge to 1.25, scale 1.02. A blurred mirror copy gives a reflection.",
+  "timing": "165f. First 13 segments start f12-72, gaps shrinking; 14f silence; key pieces at 86, 93, 99; 7f per strike; reveal f105; surge 3f up, 19f down; subtitle f113-129; hold to 165.",
+  "use": "Teaser for a one-word message or launch date.",
+  "combine": [
+   {
+    "id": "white-flash-logo-simplify-cut",
+    "why": "tension, then the clean mark"
+   },
+   {
+    "id": "neon-frame-orbit-drop",
+    "why": "same neon world"
+   }
+  ],
+  "differs": "draw-svg-trace draws in reading order with no suspense; letterspace-materialize is the calm version. Use this to hide the word until the end.",
+  "keywords": [
+   "neon sign turning on",
+   "flickering neon",
+   "letters light up",
+   "puzzle word",
+   "teaser title",
+   "broken letters form a word",
+   "suspense reveal"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand; hand-drawn letter segments",
+  "demo": [
+   "demos/opening/stroke-segment-build/StrokeSegmentBuild.tsx"
+  ],
+  "traps": "If the word can be guessed early the shot is dead: keep the key strokes for last. Without the neon look, thin plain strokes suit calm brands.",
+  "fit": "loud",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "text-as-mask",
+  "sees": "The huge word SCALE acts as a window: a blue chart moves inside its letters. The word draws in slightly like a breath, then grows until one letter covers the frame and the dashboard inside it takes over the full screen.",
+  "how": "Text mask at 470px, weight 900, about 72% of the width. Reveal scale 1.04 to 1 with a clip wipe. Picture at 1.32 drifts 300px on bezier(.3,0,.7,1) and is counter-scaled. Mask dips to .965, then opens in log space: s0*(46/s0)^(t^1.8), origin in the L stem, which slides to centre. A full-screen layer fades in when t^1.8 is .86 to .95.",
+  "timing": "165f. Entrance 16-18f, drift f18-96, breath f96-104, opening f104-128, full-screen layer takes over at about f127, picture settles at f132 (4f after the mask), hold 33f.",
+  "use": "Turn a brand name or one-word promise into the product itself.",
+  "combine": [
+   {
+    "id": "crane-rise-reveal",
+    "why": "full-screen product continues"
+   },
+   {
+    "id": "letterspace-materialize",
+    "why": "name first, then the window"
+   },
+   {
+    "id": "blur-slide",
+    "why": "short line after landing"
+   }
+  ],
+  "differs": "letterform-zoom flies through a letter to the next scene; mask-wipe changes scenes by shape. Choose this when footage must live inside the word.",
+  "keywords": [
+   "video inside text",
+   "text mask",
+   "words as window",
+   "zoom through letters",
+   "big bold letters",
+   "knockout text",
+   "footage in letters"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand; your own footage or screen; a very bold font",
+  "demo": [
+   "demos/opening/text-as-mask/TextAsMask.tsx"
+  ],
+  "traps": "Zoom origin must be inside a solid stroke, not a letter's hole. Pale content looks like white text: use dark, rich content.",
+  "fit": "calm",
+  "viewed": "whole clip",
+  "mismatch": "Card gives 46x in its values and 26x in its traps; code uses 46x. Card and comments say the text wipes up from the baseline; the clip in the code opens from the top down.",
+  "code": "full"
+ },
+ {
+  "id": "paparazzi-flash",
+  "sees": "An award card on a dark logo wall, seen through a camera viewfinder, while small flashes twinkle. Focus brackets close, a white flash fires and the picture cuts closer; twice more until only 'Take 1' fills the frame. It then rests, and a small SAVED mark appears.",
+  "how": "Pushing live scene (1.04 to 1.1), then hard cuts between three frozen crops using CSS zoom 1.0, 1.6, 2.8. White layer .95 to 0, 2px seeded shake while it fades, new view settles from scale 1.03 and 16px above. Stills are slightly desaturated with more contrast. Focus brackets shrink from 1.3x to the next target and turn gold 3f before the flash.",
+  "timing": "140f. Live 30f, flashes at 30, 52, 70. White and shake 4f, settle 6f, exposure 7f. Brackets start 8-9f before each flash, close in 6f. Final hold 70f, push 1 to 1.015 from f76; SAVED label f84.",
+  "use": "Awards, a key number, a big claim.",
+  "combine": [
+   {
+    "id": "sheen-sweep",
+    "why": "quiet light after the flashes"
+   },
+   {
+    "id": "title-demote-to-label",
+    "why": "number becomes a label"
+   }
+  ],
+  "differs": "flash-cut is one flash between two scenes; jump-cut-punch-in has the same three steps without flashes.",
+  "keywords": [
+   "camera flash",
+   "paparazzi",
+   "photo shoot",
+   "white flashes",
+   "viewfinder",
+   "award reveal",
+   "snapshots",
+   "zoom in with flashes"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand",
+  "demo": [
+   "demos/rhythm/beat-cut-moves/PaparazziFlash.tsx"
+  ],
+  "traps": "Needs shutter sounds on the cuts. Once per film. Flash fade over 6f loses the shutter feel. Flashing light can harm sensitive viewers.",
+  "fit": "loud",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "beat-step-list-theme-cycle",
+  "sees": "'Make it' stands beside a pill holding a word in a vertical list. On each beat the list jumps up one row, the pill catches the next word, and pill colour, background and typeface change: modern, playful, expressive, BOLD, yours. It rests on yellow with a small tagline.",
+  "how": "The pill stays fixed and the list moves by 176px rows. One clock drives list, colours and pill width: 1-(1-t)^3.2. Pill squash 1.14, .96, 1. The pill is a clipped copy of the list, so words change colour and font at its edge. Speed blur on the jump.",
+  "timing": "140f. Lead-in 30f, then beats at 30, 48, 66, 84 (18f each): 6f jump, 12f still. Closing line rises word by word from f90 to about f115, then about 25f still apart from a 3% push.",
+  "use": "Themes, styles, moods or audiences of one product, cut to music.",
+  "combine": [
+   {
+    "id": "palette-theme-ripple",
+    "why": "then show the theme on real UI"
+   },
+   {
+    "id": "blur-slide",
+    "why": "calm closing line"
+   }
+  ],
+  "differs": "pill-slot-cycle and vertical-word-roll-blur-cycle change only the word; here the whole scene changes with it.",
+  "keywords": [
+   "word list scroll",
+   "changing words",
+   "color changes on beat",
+   "pill highlight",
+   "rotating adjectives",
+   "theme switch",
+   "slot machine words",
+   "make it modern"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand; system fonts",
+  "demo": [
+   "demos/rhythm/beat-step-list-theme-cycle/BeatStepListThemeCycle.tsx"
+  ],
+  "traps": "Beat under 12f is unreadable, jump over 10f turns into scrolling. Keep backgrounds equally dark. Leave words below the last one.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "comic-panel-split",
+  "sees": "A camera lens stands in the dark, then slanted cuts split the frame into three comic panels, each a different framing of the same lens, with small caption boxes. After a beat the last panel sweeps across the frame and becomes a poster with a two-line title.",
+  "how": "Panels are clip-path shapes over one SVG lens with three camera transforms. Slanted seams (12 degrees) are a paper core with ink edges, 18px, drawn downward in 3f. Panels pop from 1.07 to 1 with a cream flash. In the freeze the lens still works: focus ring turns 26deg, aperture closes. Panel three's left edge then sweeps to fill the frame, with speed blur.",
+  "timing": "156f. Full view 20f, one cut every 4f (20, 24, 28), pop 5f, captions 7f later, hold f35-64, sweep f64-80 including 2f pull back, title from f82, poster hold about 50f.",
+  "use": "Several angles of one physical product, playful brands.",
+  "combine": [
+   {
+    "id": "exploded-view",
+    "why": "then look inside the product"
+   },
+   {
+    "id": "paper-title-card",
+    "why": "printed look continues"
+   }
+  ],
+  "differs": "quad-split-parallel-scenes shows four different events; mosaic-reframe rearranges tiles. Here all panels show one subject.",
+  "keywords": [
+   "comic book panels",
+   "split screen",
+   "slanted panels",
+   "manga layout",
+   "three angles",
+   "diagonal cuts",
+   "graphic novel"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand; vector drawing of the product",
+  "demo": [
+   "demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx"
+  ],
+  "traps": "Different content in each panel reads as a layout, not a comic. Use vector or high resolution art: zoom reaches 2.45x.",
+  "fit": "loud",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "quad-split-parallel-scenes",
+  "sees": "Four tiles run at once: a browser types an address and opens a page, a terminal runs a command and zooms hard into \"promo.mp4 ready\", three big words drop in on orange, and a cursor clicks through Approve and Publish. All four stop on their end state and form one poster.",
+  "how": "Four 948x528 tiles with 8px gaps, each on its own schedule from ramp calls. Browser pushes 1 to 1.1 over the whole shot; terminal zooms 1 to 1.85 with a 5px blur in the middle; words overshoot; cursor follows a quadratic curve.",
+  "timing": "90f. Main action 0-62f. Heavy events never share a frame: words 14/30/49, clicks 25/52, terminal zoom 37-47, page 44, notice 56. End hold 62-90; view counter runs to 86.",
+  "use": "Many things happening at the same time: the dense middle of a film.",
+  "combine": [
+   {
+    "id": "blur-slide",
+    "why": "one quiet line after the density"
+   },
+   {
+    "id": "logo-shrink-wordmark-lockup",
+    "why": "dense beat, then the name"
+   }
+  ],
+  "differs": "comic-panel-split is one subject; bento-light-up shows calm cards.",
+  "keywords": [
+   "four screens at once",
+   "split screen",
+   "2x2 grid",
+   "multitasking",
+   "many features fast",
+   "parallel scenes",
+   "busy montage"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand",
+  "demo": [
+   "demos/rhythm/quad-split-parallel-scenes/QuadSplitParallelScenes.tsx"
+  ],
+  "traps": "Never let two tiles make a big move on the same frame. Rebuild the schedule if you swap content. Over 2s needs new events.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "The card says heavy events are 3 to 6f apart. In the code the gaps between the main events run from 3f to 11f.",
+  "code": "full"
+ },
+ {
+  "id": "jump-cut-punch-in",
+  "sees": "A dashboard is shown whole and still. The picture jumps closer to one card, then closer again, with no movement between the steps. In the last step the card gains an outline and its neighbours are greyed. It stays there.",
+  "how": "CSS zoom (not transform, so text stays sharp) switches between 1.0, 1.6 and 2.6 around one fixed origin, the card centre (1071, 817). No tween on the jumps. Inside each step a slow .8% push by transform scale. A 2f brightness dip to .92 marks each jump. The target card's ring gets stronger at the last jump; vignette .10, .14, .18.",
+  "timing": "135f. Jumps at f35 and f70: 35f wide, 35f medium, 65f close. Push runs through each of the first two steps, but only 16f in the last, then 49f fully still.",
+  "use": "Push attention to one number without a flashy effect.",
+  "combine": [
+   {
+    "id": "hit-counter",
+    "why": "the number then counts"
+   },
+   {
+    "id": "marker-underline-title",
+    "why": "mark what was found"
+   }
+  ],
+  "differs": "crash-zoom-punch moves through the zoom; paparazzi-flash adds flashes. This one is plain cuts.",
+  "keywords": [
+   "jump cut",
+   "zoom in steps",
+   "punch in",
+   "closer and closer",
+   "sudden zoom",
+   "documentary zoom",
+   "focus on number"
+  ],
+  "deps": "shared _fixtures: Fixtures, Polish",
+  "demo": [
+   "demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx"
+  ],
+  "traps": "Steps under 1.5x look like a glitch. Keep one origin: left and top must be recalculated for each zoom. Freeze the grain too, or the end is not still. Needs a tick sound or it reads as lost frames.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "sakuga-timing-shift",
+  "sees": "A tilting card crosses drawing paper in jerky hand-drawn steps under the label \"ON 3s\". For two frames the picture flips to black with white rays, the label changes to \"ON 1s\", and the card dashes smoothly back to the centre and settles.",
+  "how": "Time is quantised with floor(f/3)*3 for the first part, x 140 to 1180, tilt up to 5 degrees, hop and squash per step. At the switch, two impact frames invert the page to ink with radial focus lines. Then raw frames back to centre (x 660) with Easing.out(poly(4)), 40px overshoot, stretch up to 1.3 and speed lines from speed, landing squash .92/1.07.",
+  "timing": "150f. Steps 0-48 (about 69px each), impact frames 48-49, dash 48-68, settle to 74, landing squash 72-80, label motion stops at 108, hold about 70f with a 2% push.",
+  "use": "Animation, craft or illustration brands; proof of smoothness.",
+  "combine": [
+   {
+    "id": "wireframe-draw-on",
+    "why": "sketch first, then motion"
+   },
+   {
+    "id": "anime-impact",
+    "why": "same anime language"
+   }
+  ],
+  "differs": "freeze-annotate stops time; this changes the frame rate. Only one time trick per shot.",
+  "keywords": [
+   "stop motion to smooth",
+   "choppy then smooth",
+   "anime dash",
+   "flipbook",
+   "hand drawn",
+   "frame rate change",
+   "speed lines"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand",
+  "demo": [
+   "demos/rhythm/sakuga-timing-shift/SakugaTimingShift.tsx"
+  ],
+  "traps": "Steps under 30px look like dropped frames. The switch must take one frame and needs a label or sound.",
+  "fit": "loud",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "freeze-annotate",
+  "sees": "White cards slide left under a LIVE timecode. A row of project cards slides past, then stops at once like a paused video. A blue marker circles one card, an arrow and a short note appear, then the row moves on and a pin stays on the card.",
+  "how": "Output frames are remapped to source frames: slope 1, then 0, then smootherstep. Rail moves 26px per source frame with speed blur. In the freeze the target lifts 16px at scale 1.03; other cards fade to .5 and lose 90% colour. Circle is an SVG superellipse drawn by dashoffset, turbulence wobble 6. Spring stiffness/damping: brackets 260/16, pin 240/13.",
+  "timing": "158f. Flow 0-45, freeze 45-112 (67f), resume 112-134 (one card, 22f), hold to 158. White flash 4f, circle 54-64, arrow 64-73, note from 66, ink fades and pin lands from 104 (8f).",
+  "use": "Explain or review one item in a moving list.",
+  "combine": [
+   {
+    "id": "list-reveal",
+    "why": "list first, then the note"
+   },
+   {
+    "id": "spotlight-hero-card",
+    "why": "then a closer look"
+   }
+  ],
+  "differs": "brake-reticle-lock and changelog-scroll-brake brake on an item; here time stops and a hand marks it.",
+  "keywords": [
+   "pause and circle",
+   "freeze frame",
+   "marker circle",
+   "hand drawn arrow",
+   "annotate",
+   "video paused",
+   "highlight one card"
+  ],
+  "deps": "shared _fixtures: Polish, Look, Brand; _textures/live-layout.json and card images",
+  "demo": [
+   "demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx"
+  ],
+  "traps": "Freeze under 45f is too short. Without a pause signal it looks like a stall. At most twice per film.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ },
+ {
+  "id": "trailer-bumper",
+  "sees": "Three very quick, very different shots cut one after another: a dashboard, a project list, one card close up. The screen goes fully black for a beat, then a pale page appears with a large opening title and one line below, and it rests.",
+  "how": "Frame ranges switch views with no transition. Each shot pushes 1 to 1.04 linearly; the third is a 2.2x close-up made with CSS zoom, so text stays sharp. Title: opacity ease-out quad, 44px rise out-cubic, letter spacing .05em to -.012em. Light background fades up from black in 12f. All shots share one vignette and grain.",
+  "timing": "140f. Cuts at 0, 9, 18; black 27-33; title 33-49, label from 35, subtitle 39-57, letter spacing done at 63; still 77f.",
+  "use": "Cold open that hooks before the film starts.",
+  "combine": [
+   {
+    "id": "brand-ink-open",
+    "why": "title handled more quietly"
+   },
+   {
+    "id": "crane-rise-reveal",
+    "why": "slow shot after the hook"
+   }
+  ],
+  "differs": "white-flash-logo-simplify-cut goes through white; flash-cut joins two shots. This one uses black silence.",
+  "keywords": [
+   "trailer intro",
+   "fast cuts",
+   "cut to black",
+   "teaser hook",
+   "cold open",
+   "quick montage",
+   "black screen then title"
+  ],
+  "deps": "shared _fixtures: Fixtures, Polish, Brand",
+  "demo": [
+   "demos/rhythm/trailer-grammar-moves/TrailerBumper.tsx"
+  ],
+  "traps": "Black must be empty. The three shots must look clearly different, and need the small push or they read as slides.",
+  "fit": "adapt",
+  "viewed": "whole clip",
+  "mismatch": "",
+  "code": "full"
+ }
+]
