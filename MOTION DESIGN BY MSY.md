@@ -2743,7 +2743,7 @@ For a launch video in the DNYX style, made in After Effects or in code. The stru
 
 - [ ] Collect the product's real fonts, colours, spacing and page states.
 - [ ] Show the direction as **2 or 3 still frames**, not as a rendered video.
-- [ ] Give each feature one shot. A technique leads only once in the whole film.
+- [ ] Give each feature one shot. A technique leads only once in the whole film. Section 26.6 says how many styles suit each length.
 - [ ] Choose one motion voice from the table below and keep it throughout.
 
 | Brand character | Main duration | Arriving curve | Overshoot |
@@ -2784,6 +2784,42 @@ The source also lists energetic and playful voices with 8 to 12% overshoot. They
 - [ ] Add sound effects only when the picture is finished. Keep each within 1 to 3 frames of its movement.
 
 **How far to trust it.** These are one author's working values for video. They were not tested on live pages.
+
+## 15.7 Checklist for showreels and edits with real footage
+
+Seventeen corrections from reviewing a finished MSY showreel. Each one was a real mistake. Check them while planning, and again on the finished video.
+
+**Using the footage**
+
+- [ ] **1. Never show the same cut twice.** A video may come back in another scene, but only with a different section of it.
+  - Keep a clip list while planning: project, first second, last second, scene. Two lines of the same project never overlap, with at least 1 second between them.
+  - Count every second that is visible, including small tiles, video walls, glass and footage inside letters.
+  - The new section must also look different. Two parts of one slow shot still look like a repeat.
+- [ ] **2. Show as many different projects as possible.** Each scene leads with a different one.
+- [ ] **3. Choose the exact moment, not just the clip:** one readable word, a finished graphic or a clear face. No half-changed text, and no caption cut by a crop.
+- [ ] **4. Keep the work recognisable.** Dim only the area behind the text, and make shapes that hold footage large.
+- [ ] **5. Show each project whole and inside the frame.** No lines, glass or other text across faces and captions.
+- [ ] **6. The main picture plays at normal speed.** It never looks frozen.
+
+**Layout and type**
+
+- [ ] **7. Keep margins of at least 96 px** at 1920 × 1080. Centre big words unless there is a reason not to.
+- [ ] **8. Text stays readable on a phone,** including taglines and the smaller half of a sentence.
+- [ ] **9. Nothing crosses the logo or a headline** while it is being read.
+- [ ] **10. Choose clips whose colours suit the film,** or keep a clashing colour to one moment.
+
+**Motion and rhythm**
+
+- [ ] **11. With music, put every cut, landing and key word on a beat.**
+- [ ] **12. No empty frame at a cut or on a beat.** The next word or picture is already there.
+- [ ] **13. Clear one picture** before the next idea lands on it.
+- [ ] **14. Use two or three different text entrances in one film.** The same one every time gets predictable.
+- [ ] **15. Interface details must be true to an editor's eye,** such as a waveform on the audio track.
+
+**Story**
+
+- [ ] **16. Show real work within the first second.**
+- [ ] **17. End with the name, a readable tagline and a way to get in touch.**
 
 ---
 
@@ -4610,6 +4646,8 @@ The two numbers differ because 105 cards hold one style, 12 hold two and 7 hold 
 
 ## 26.2 From a request to a finished shot
 
+For a whole video, start with 26.6: how many styles to use, and the scene plan to get approved. Then do this for each style:
+
 1. **Find the ID.** If the user names one, use exactly that. If they describe an effect, search 26.4, then 26.5 when several fit. Say which ID you chose and why in one line. If nothing fits well, say so and name the nearest.
 2. **Read its entry** in the catalogue, then open the original recipe and the demo code through the links. Recipes are written mostly in Chinese. When recipe and code disagree, **the code has the true values**.
 3. **Check what it needs** ("Needs" in each entry): a screenshot, SVG paths, a font, `@remotion/motion-blur`, a shared helper file. Get those before writing code.
@@ -5033,7 +5071,30 @@ Search this list for the words the user used. One line per style: ID, then what 
 | Data story | `chart-live-moves` styles such as `axis-rescale-shock` → `unit-dot-swarm-regroup` → `before-after-slider-scrub` |
 | Energetic teaser (loud) | `trailer-bumper` → `whip-pan` → `score-slam` → `outro-group-photo-launch` |
 
-Rules for joining them: one lead technique per film, one loud moment at most, something carries over every cut, and 0.5 to 1 s of rest after each landing.
+### How many styles to use
+
+MSY's preference: several main styles and only a few supporting ones, so a video feels full but not crowded.
+
+| Length | Main styles | Supporting styles |
+|---|---|---|
+| 20 seconds | 4 to 5 | 1 to 2 |
+| 30 seconds | 5 to 6 | 2 |
+| 60 seconds | 8 to 10 | 2 to 3 |
+
+- A **main** style carries a whole scene. A **supporting** style is a small touch inside a scene, such as a text entrance or a transition.
+- **15 is the most, not the target.** A showreel can sit at the top of the range, because variety is its point. A client or product film sits at the bottom, because the message comes first.
+- **To fill a scene, don't add a style.** Use a slow camera move, some depth, or one small thing that keeps moving.
+- Choose styles MSY has not used yet before repeating old ones.
+
+### Rules for joining them
+
+- One main style per scene, and each main style leads only once in the film.
+- One or two big moments. Every other scene is quieter, so people have time to read and look.
+- Something carries over every cut: an object, a colour or a position.
+- One look throughout: the same colours, fonts and smoothness.
+- 0.5 to 1 s of rest after each landing.
+
+**Before animating, write the plan:** one line per scene with its time, what happens and its style ID, marked main or supporting. Get it approved first.
 
 ## 26.7 The complete catalogue
 

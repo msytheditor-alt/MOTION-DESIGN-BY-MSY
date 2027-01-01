@@ -28,7 +28,7 @@ description: "{desc}"
 1. Follow the rules directly below on every project. They win over anything later in this file.
 2. Decide the lane first: **interface** (the user is driving) or **cinematic** (the page tells a story).
 3. Find the chapter for the job in section 1.1 and use its values and code. Do not invent new numbers.
-4. **If the user names a Video ShotCraft style (such as `flying-words`) or describes a video effect, use chapter 26:** find the exact ID in 26.4, then open that category's file in the `shotcraft` folder beside this file. Never rename an ID.
+4. **If the user names a Video ShotCraft style (such as `flying-words`) or describes a video effect, use chapter 26:** find the exact ID in 26.4, then open that category's file in the `shotcraft` folder beside this file. Never rename an ID. **For a whole video, read 26.6 first:** several main styles, few supporting ones, and a scene plan approved before animating. Check the plan and the finished video against 15.7.
 5. Always include reduced motion, keyboard use and cleanup.
 6. Run the checklists in 19.6 and 25.8 before saying the work is finished.
 7. In a long conversation Claude Code may keep only the first part of this file. If the chapters are gone, read `~/.claude/skills/motion-design-by-msy/SKILL.md` again, only the chapter you need.

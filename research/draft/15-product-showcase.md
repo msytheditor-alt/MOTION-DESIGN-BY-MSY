@@ -158,7 +158,7 @@ For a launch video in the DNYX style, made in After Effects or in code. The stru
 
 - [ ] Collect the product's real fonts, colours, spacing and page states.
 - [ ] Show the direction as **2 or 3 still frames**, not as a rendered video.
-- [ ] Give each feature one shot. A technique leads only once in the whole film.
+- [ ] Give each feature one shot. A technique leads only once in the whole film. Section 26.6 says how many styles suit each length.
 - [ ] Choose one motion voice from the table below and keep it throughout.
 
 | Brand character | Main duration | Arriving curve | Overshoot |
@@ -199,3 +199,39 @@ The source also lists energetic and playful voices with 8 to 12% overshoot. They
 - [ ] Add sound effects only when the picture is finished. Keep each within 1 to 3 frames of its movement.
 
 **How far to trust it.** These are one author's working values for video. They were not tested on live pages.
+
+## 15.7 Checklist for showreels and edits with real footage
+
+Seventeen corrections from reviewing a finished MSY showreel. Each one was a real mistake. Check them while planning, and again on the finished video.
+
+**Using the footage**
+
+- [ ] **1. Never show the same cut twice.** A video may come back in another scene, but only with a different section of it.
+  - Keep a clip list while planning: project, first second, last second, scene. Two lines of the same project never overlap, with at least 1 second between them.
+  - Count every second that is visible, including small tiles, video walls, glass and footage inside letters.
+  - The new section must also look different. Two parts of one slow shot still look like a repeat.
+- [ ] **2. Show as many different projects as possible.** Each scene leads with a different one.
+- [ ] **3. Choose the exact moment, not just the clip:** one readable word, a finished graphic or a clear face. No half-changed text, and no caption cut by a crop.
+- [ ] **4. Keep the work recognisable.** Dim only the area behind the text, and make shapes that hold footage large.
+- [ ] **5. Show each project whole and inside the frame.** No lines, glass or other text across faces and captions.
+- [ ] **6. The main picture plays at normal speed.** It never looks frozen.
+
+**Layout and type**
+
+- [ ] **7. Keep margins of at least 96 px** at 1920 × 1080. Centre big words unless there is a reason not to.
+- [ ] **8. Text stays readable on a phone,** including taglines and the smaller half of a sentence.
+- [ ] **9. Nothing crosses the logo or a headline** while it is being read.
+- [ ] **10. Choose clips whose colours suit the film,** or keep a clashing colour to one moment.
+
+**Motion and rhythm**
+
+- [ ] **11. With music, put every cut, landing and key word on a beat.**
+- [ ] **12. No empty frame at a cut or on a beat.** The next word or picture is already there.
+- [ ] **13. Clear one picture** before the next idea lands on it.
+- [ ] **14. Use two or three different text entrances in one film.** The same one every time gets predictable.
+- [ ] **15. Interface details must be true to an editor's eye,** such as a waveform on the audio track.
+
+**Story**
+
+- [ ] **16. Show real work within the first second.**
+- [ ] **17. End with the name, a readable tagline and a way to get in touch.**

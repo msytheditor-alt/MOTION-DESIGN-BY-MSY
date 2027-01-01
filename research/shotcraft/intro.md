@@ -18,6 +18,8 @@ The two numbers differ because 105 cards hold one style, 12 hold two and 7 hold 
 
 ## 26.2 From a request to a finished shot
 
+For a whole video, start with 26.6: how many styles to use, and the scene plan to get approved. Then do this for each style:
+
 1. **Find the ID.** If the user names one, use exactly that. If they describe an effect, search 26.4, then 26.5 when several fit. Say which ID you chose and why in one line. If nothing fits well, say so and name the nearest.
 2. **Read its entry** in the catalogue, then open the original recipe and the demo code through the links. Recipes are written mostly in Chinese. When recipe and code disagree, **the code has the true values**.
 3. **Check what it needs** ("Needs" in each entry): a screenshot, SVG paths, a font, `@remotion/motion-blur`, a shared helper file. Get those before writing code.
