@@ -12,40 +12,34 @@ A motion-design guide and a Claude Code skill for building calm, premium, Apple-
 
 ## Install the skill
 
-New here? It takes three steps, and you don't need Git.
+New here? It takes three steps, with no commands to type.
 
 ### 1. Get Claude Code
 
-The skill runs inside [Claude Code](https://claude.com/claude-code). Install that first if you don't have it.
+The skill runs inside [Claude Code](https://claude.com/claude-code). Install it and open it once, so that it creates its settings folder.
 
-### 2. Install the skill
+### 2. Download the skill and copy it in
 
-Copy the whole block for your computer, paste it and press Enter. It works from any folder and downloads everything it needs, which can take a minute on a slow connection.
+1. **[Download the ZIP](https://github.com/msytheditor-alt/MOTION-DESIGN-BY-MSY/archive/refs/heads/main.zip)**, or choose **Code**, then **Download ZIP** at the top of this page.
+2. **Unzip it.** On Windows, right-click the file and choose **Extract All**. On a Mac, double-click it.
+3. **Open the unzipped folder and copy the `motion-design-by-msy` folder.** It's the small-letter one, with `SKILL.md` directly inside.
+4. **Open your Claude folder:**
+   - **Windows:** open File Explorer, click the address bar, paste `%USERPROFILE%\.claude` and press Enter.
+   - **Mac:** in Finder, choose **Go**, then **Go to Folder**, paste `~/.claude` and press Enter.
+5. **Open the `skills` folder inside it.** If there isn't one, make a new folder and name it `skills`.
+6. **Paste the `motion-design-by-msy` folder there.**
 
-**Windows:** open **PowerShell** from the Start menu.
+It should end up like this:
 
-```powershell
-$url = "https://github.com/msytheditor-alt/MOTION-DESIGN-BY-MSY/archive/refs/heads/main.zip"
-$tmp = "$env:TEMP\msy-skill"
-$skills = "$HOME\.claude\skills"
-New-Item -ItemType Directory -Force $tmp, $skills | Out-Null
-Invoke-WebRequest -UseBasicParsing $url -OutFile "$tmp\main.zip"
-Expand-Archive -Force "$tmp\main.zip" $tmp
-Copy-Item -Recurse -Force "$tmp\MOTION-DESIGN-BY-MSY-main\motion-design-by-msy" $skills
-if (Test-Path "$skills\motion-design-by-msy\SKILL.md") { "Installed" } else { "Not installed" }
+```text
+.claude
+└── skills
+    └── motion-design-by-msy
+        ├── SKILL.md
+        └── shotcraft
 ```
 
-**macOS or Linux:** open **Terminal**.
-
-```bash
-mkdir -p ~/.claude/skills
-curl -fsSL https://github.com/msytheditor-alt/MOTION-DESIGN-BY-MSY/archive/refs/heads/main.tar.gz | tar -xz -C ~/.claude/skills --strip-components=1 MOTION-DESIGN-BY-MSY-main/motion-design-by-msy
-ls ~/.claude/skills/motion-design-by-msy/SKILL.md && echo "Installed"
-```
-
-When it says `Installed`, it worked.
-
-**By hand:** choose **Code**, then **Download ZIP** at the top of this page, and unzip it. Copy the `motion-design-by-msy` folder from inside it (the one with `SKILL.md` directly inside) into `.claude\skills` in your user folder.
+If you see `MOTION-DESIGN-BY-MSY-main` inside `skills`, you copied the outer folder. Copy the `motion-design-by-msy` folder from inside it instead.
 
 ### 3. Use it
 
@@ -57,7 +51,7 @@ Close Claude Code if it is open, and start it again. Then type `/motion-design-b
 
 After that, Claude also uses the skill by itself when you ask for interface, animation or video work. You can name video styles too: *"Use flying-words for the opening, crash-zoom-punch for the product reveal, and spotlight-hero-card for the final showcase."*
 
-**To update,** run the block from step 2 again. **To remove it,** delete the `motion-design-by-msy` folder from `.claude/skills` in your user folder.
+**To update,** download the ZIP again and replace the old folder. **To remove it,** delete the `motion-design-by-msy` folder from `.claude/skills` in your user folder.
 
 ## What the guide covers
 
