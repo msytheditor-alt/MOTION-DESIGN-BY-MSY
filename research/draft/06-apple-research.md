@@ -102,8 +102,8 @@ Apple's current material, introduced in 2025. Sources: [Meet Liquid Glass](https
 - Nearby glass shapes merge like droplets when they come close enough.
 
 **Rules**
-1. Use glass for **controls and navigation only**, never for content such as cards in a list or tables.
-2. Never put glass on glass.
+1. Use glass for **controls and navigation only**, never for content such as cards in a list or tables. Apple's exceptions are switches and sliders while they are being moved, and clear widgets.
+2. Never put glass on glass. App icon artwork is the exception.
 3. Tint only the primary action.
 4. Do not let content sit half behind a glass edge when the page is at rest.
 5. Use the clear variant only over photos or video. If the media is bright, add a dark layer of about 35% opacity behind it.
@@ -121,7 +121,7 @@ Apple's current material, introduced in 2025. Sources: [Meet Liquid Glass](https
 
 ## 6.6 Scrolling
 
-- The tab bar can shrink while scrolling down and return when scrolling up, so content stays the main thing ([WWDC 2025](https://developer.apple.com/videos/play/wwdc2025/323/)).
+- The tab bar can shrink while scrolling down and return when scrolling up, so content stays the main thing. Apple's tab bar page gives a different rule for its return: see 27.5 ([WWDC 2025](https://developer.apple.com/videos/play/wwdc2025/323/)).
 - A sheet that is dragged to full height turns from glass to solid as it grows.
 - The scroll edge effect is a soft blur where content meets floating controls. It replaces hard divider lines. Use one per view, and only where something floats.
 - Large product pages combine short pinned scenes, image sequences and simple fades. Chapter 12 has the recipes.

@@ -57,10 +57,10 @@ The browser's `:active` state gives you most of this for free. Never trigger the
 
 ## 10.4 Toggles
 
-- The knob carries a small shadow, because it is the part that can move.
+- The current iPhone knob is a wide capsule with no shadow at rest (27.6). It turns to glass while held.
 - Animate position on a spring or transition so a fast double-tap reverses smoothly.
 - Never rely on colour alone. The knob position must be obvious.
-- Hit area of at least 44 px, even if the switch is 31 px tall.
+- Hit area of at least 44 px, even if the switch is 28 px tall.
 
 ## 10.5 Loading
 

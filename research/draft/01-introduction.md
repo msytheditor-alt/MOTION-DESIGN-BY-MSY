@@ -21,6 +21,7 @@ This is MSY's permanent motion-design reference. Read it before building any web
 | Glass, shadow, depth | 14 |
 | Launch page, product showcase or film | 4, 15, 20 |
 | **A named video style** (such as `flying-words`), or any video effect described in words | 26 |
+| **An iPhone-style screen**, Apple glass, the Dynamic Island, symbol animation | 27 |
 | Choosing a library | 7 |
 | Speed and accessibility | 17, 18 |
 | Where something came from | 5, 21 to 24 |

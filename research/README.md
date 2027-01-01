@@ -12,6 +12,7 @@ It needs only Python 3. It also updates the skill installed in your own `~/.clau
 |---|---|
 | `draft/01` to `draft/25` | Chapters 1 to 25, one file each |
 | `shotcraft/intro.md`, `groups.md`, `example.md` | The written parts of chapter 26 |
+| `apple-ui/chapter.md` | Chapter 27, the Apple interface |
 | `shotcraft/entries/` | One record for each of the 150 Video ShotCraft styles |
 | `shotcraft/styles.json` | Official IDs, categories and file paths from the ShotCraft repository |
 | `shotcraft/example-hyperframes.html` | The worked example, tested in HyperFrames |

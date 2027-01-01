@@ -4,6 +4,8 @@
 
 Animation cannot rescue weak type. If the page looks worse with motion turned off, fix the layout first.
 
+**Not for SF Pro or `system-ui` on Apple devices.** That font has its own tracking, which opens up at large sizes: see 27.3.
+
 | Size | Letter spacing | Line height |
 |---|---|---|
 | 12 px uppercase labels | +0.03 to +0.04em | 1.0 to 1.2 |

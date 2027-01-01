@@ -6,7 +6,7 @@ A motion-design guide and a Claude Code skill for building calm, premium, Apple-
 
 | Path | What it is |
 |---|---|
-| [MOTION DESIGN BY MSY.md](../MOTION%20DESIGN%20BY%20MSY.md) | The complete guide, 26 chapters |
+| [MOTION DESIGN BY MSY.md](../MOTION%20DESIGN%20BY%20MSY.md) | The complete guide, 27 chapters |
 | [motion-design-by-msy/](../motion-design-by-msy) | The same knowledge as a Claude Code skill |
 | [research/](../research) | The source text the guide and skill are built from |
 
@@ -62,6 +62,7 @@ After that, Claude also uses the skill by itself when you ask for interface, ani
 ## What the guide covers
 
 - Timing, easing and springs, with values to copy
+- Apple's current iPhone interface: colours, type, Liquid Glass, bars, sheets, menus, the Dynamic Island and measured symbol animations
 - Micro-interactions, transitions, scroll, typography, glass and depth
 - A study of DNYX Studios' films and of Apple's published design guidance
 - All 150 styles of [Video ShotCraft](https://github.com/Vincentwei1021/video-shotcraft), searchable by describing the effect

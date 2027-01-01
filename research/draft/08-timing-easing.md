@@ -125,7 +125,7 @@ The formula is derived from how both systems define the curve, not from a publis
 
 | Context | Gap | Limit |
 |---|---|---|
-| Menu items | 20 to 30 ms | 6 items |
+| Full-screen navigation links (never dropdown menus) | 20 to 30 ms | 6 items |
 | List rows | 30 to 60 ms | Under 300 ms in total |
 | Cards in a grid | 60 to 80 ms | Under 500 ms in total |
 | Hero elements | 80 to 100 ms | 4 or 5 items |

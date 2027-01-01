@@ -28,7 +28,7 @@ Apple's own example is the Now Playing screen in Music:
 | Tap the mini player to open | No | 100% | 0 |
 | Swipe down to dismiss | Yes | 80% | 0.2 |
 
-**MSY rule:** a click never bounces. A flick may.
+**MSY rule:** a click never bounces. A flick may. One exception: a small symbol may bounce once to confirm a result, as Apple's own do (27.9). The button around it stays still.
 
 [Animate with springs (WWDC 2023)](https://developer.apple.com/videos/play/wwdc2023/10158/) gives the scale: 0 is the recommended default, about 0.15 feels brisker without looking bouncy, about 0.3 is visibly bouncy, and anything above about 0.4 is likely too exaggerated for interface elements.
 

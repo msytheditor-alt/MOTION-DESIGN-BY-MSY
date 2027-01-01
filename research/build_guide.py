@@ -6,17 +6,17 @@ ch=[txt(p) for p in sorted(glob.glob(os.path.join(R,'draft','[0-9][0-9]-*.md')))
 assert len(ch)==25,len(ch)
 sys.path.insert(0,os.path.join(R,'shotcraft'))
 import build_shotcraft as sc
-ch.append(sc.chapter()); ch_skill=ch[:25]+[sc.chapter(full=False)]
+ch.append(sc.chapter()); apple=txt(os.path.join(R,'apple-ui','chapter.md')); ch.append(apple); ch_skill=ch[:25]+[sc.chapter(full=False),apple]
 slug=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-')
 heads=[c.splitlines()[0][2:] for c in ch]
 toc='\n'.join(f'- [{h}](#{slug(h)})' for h in heads)
 body='\n\n---\n\n'.join(ch)
-guide=f'# MOTION DESIGN BY MSY\n\nA motion-design knowledge base. Researched on 30 and 31 December 2026.\n\n## Contents\n\n{toc}\n\n---\n\n{body}\n'
+guide=f'# MOTION DESIGN BY MSY\n\nA motion-design knowledge base. Researched on 30 and 31 December 2026, with the Apple UI chapter added on 1 January 2027.\n\n## Contents\n\n{toc}\n\n---\n\n{body}\n'
 body_skill='\n\n---\n\n'.join(ch_skill)
 rules=ch[24].split('\n',1)[1].strip()
 desc=("MSY's motion-design system: DNYX Studios and Apple-inspired UI animation with exact timings, easings, springs, tested code and recipes. "
 "Use every time you design, build, restyle or review anything visual or interactive: websites, landing pages, dashboards, app interfaces, product showcases, navigation, "
-"components, buttons, modals, page transitions, scroll effects, text animation, glass effects, micro-interactions, launch videos, Remotion or HyperFrames videos, any UI animation, or a named Video ShotCraft style such as flying-words. "
+"components, buttons, modals, page transitions, scroll effects, text animation, glass effects, micro-interactions, launch videos, Remotion or HyperFrames videos, any UI animation, iPhone-style screens, Liquid Glass, the Dynamic Island, or a named Video ShotCraft style such as flying-words. "
 "Use it for frontend work even when the user does not mention motion or animation.")
 skill=f'''---
 name: motion-design-by-msy
@@ -29,10 +29,11 @@ description: "{desc}"
 2. Decide the lane first: **interface** (the user is driving) or **cinematic** (the page tells a story).
 3. Find the chapter for the job in section 1.1 and use its values and code. Do not invent new numbers.
 4. **If the user names a Video ShotCraft style (such as `flying-words`) or describes a video effect, use chapter 26:** find the exact ID in 26.4, then open that category's file in the `shotcraft` folder beside this file. Never rename an ID. **For a whole video, read 26.6 first:** several main styles, few supporting ones, and a scene plan approved before animating. Check the plan and the finished video against 15.7.
-5. Always include reduced motion, keyboard use and cleanup.
-6. Run the checklists in 19.6 and 25.8 before saying the work is finished.
-7. In a long conversation Claude Code may keep only the first part of this file. If the chapters are gone, read `~/.claude/skills/motion-design-by-msy/SKILL.md` again, only the chapter you need.
-8. Web versions of DNYX's films are translations. Never present them as DNYX's own code.
+5. **For anything that should look like an iPhone app or Apple's current style, use chapter 27:** sizes, colours, glass, the Dynamic Island and Apple's own symbol timings.
+6. Always include reduced motion, keyboard use and cleanup.
+7. Run the checklists in 19.6 and 25.8 before saying the work is finished.
+8. In a long conversation Claude Code may keep only the first part of this file. If the chapters are gone, read `~/.claude/skills/motion-design-by-msy/SKILL.md` again, only the chapter you need.
+9. Web versions of DNYX's films are translations. Never present them as DNYX's own code.
 
 {rules}
 

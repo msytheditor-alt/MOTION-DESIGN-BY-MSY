@@ -121,24 +121,25 @@ No JavaScript. The knob stretches towards its destination while held, then slide
 .switch { position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
 .switch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }   /* still focusable */
 .switch__track {
-  --w: 27px; width: 51px; height: 31px; padding: 2px; box-sizing: border-box; border-radius: 999px; background: #d9d9de;
+  --w: 39px; width: 64px; height: 28px; padding: 2px; box-sizing: border-box; border-radius: 999px; background: #e4e4e4;
   transition: background-color var(--t-swap) var(--ease-swap);
 }
 .switch__knob {
-  display: block; width: var(--w); height: 27px; border-radius: 999px; background: #fff;
-  box-shadow: 0 0 0 .5px rgb(0 0 0 / .04), 0 3px 8px rgb(0 0 0 / .15), 0 1px 1px rgb(0 0 0 / .16);
+  display: block; width: var(--w); height: 24px; border-radius: 999px; background: #fff;
   transition: translate 426ms var(--spring), width var(--t-swap) var(--ease-out);
 }
 .switch input:checked + .switch__track { background: #34c759; }
-.switch input:checked + .switch__track .switch__knob { translate: calc(47px - var(--w)) 0; }
-.switch:active .switch__track { --w: 32px; }         /* the knob stretches toward its destination while held */
+.switch input:checked + .switch__track .switch__knob { translate: calc(60px - var(--w)) 0; }
+.switch:active .switch__track { --w: 44px; }         /* the knob stretches toward its destination while held */
 .switch input:focus-visible + .switch__track { outline: 2px solid #1f66ff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .switch__knob { transition: none; }
-  .switch:active .switch__track { --w: 27px; }
+  .switch:active .switch__track { --w: 39px; }
 }
+[data-theme="dark"] .switch input:not(:checked) + .switch__track { background: #2e2e30; }
 ```
 
+- Sizes match the current iPhone switch, measured from Apple's pictures on 1 January 2027 (27.6).
 - It is a real checkbox, so keyboard and screen readers work.
 - Tapping twice quickly reverses it smoothly, because it uses a transition and not keyframes.
 
@@ -689,7 +690,7 @@ export function FloatingPanel({ children }: { children: ReactNode }) {
 | Example | Checks | What was confirmed |
 |---|---|---|
 | Button | 6 | Press at .97, 44 px tall, no spinner for short tasks, constant width |
-| Toggle | 6 | No overshoot, no jump on a double tap, works with Space |
+| Toggle | 6 | No overshoot, no jump on a double tap, works with Space. Resized on 1 January 2027: only its geometry and colours were checked again. |
 | Modal | 7 | Entrance and exit play, focus returns, can be interrupted |
 | Navigation | 7 | Stays centred, reverses half way, Escape works, exact size on return |
 | Shared element | 6 | Starts from the card's own position, recovers when closed half way |

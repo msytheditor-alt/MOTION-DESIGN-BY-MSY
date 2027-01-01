@@ -25,6 +25,8 @@ Apple's and DNYX's values were read from their production code. DNYX's version i
 
 ### The MSY glass panel
 
+This thicker panel is the safe choice for text over unknown content. For glass that looks like Apple's, use the recipe in 27.4.
+
 ```css
 .glass {
   position: relative; isolation: isolate; border-radius: 20px;
@@ -108,7 +110,7 @@ Real objects cast two shadows: a tight dark one where they touch the surface, an
 - **One light direction** for the whole page.
 - **Tint** shadows toward the background's colour. Pure black only on dark themes.
 - Never combine a 1 px border with a wide soft shadow on one card. Use the 1 px ring inside the shadow instead.
-- **In dark mode, higher means lighter.** Raise the surface about 3% in lightness per level.
+- **In dark mode, higher means lighter.** Raise the surface about 3% in lightness per level in dense tools. Apple takes one bigger step, from black to `#1C1C1E`.
 - On marketing pages use almost none. apple.com has nearly no shadows.
 - **Animate a shadow by fading a second layer that already has it.** Animating `box-shadow` repaints every frame.
 
@@ -122,7 +124,7 @@ Real objects cast two shadows: a tight dark one where they touch the surface, an
 ## 14.7 Corners
 
 - **Inner radius = outer radius − padding.** This is Apple's own rule.
-- Four sizes cover most interfaces: 8 (controls), 12 (menus), 20 (cards and panels), 999 (pills).
+- Four sizes cover most web interfaces: 8 (controls), 12 (menus), 20 (cards and panels), 999 (pills). Current iPhone surfaces are much rounder: 26 for cards, 32 for menus, 34 and up for alerts and sheets (27.7).
 - App icons: DNYX uses a radius of about 23% of the side, measured in [the shape morphing video](https://www.youtube.com/watch?v=wNBb8iGc_4E).
 
 ## 14.8 Light and gradients

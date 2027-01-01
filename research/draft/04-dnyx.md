@@ -29,7 +29,7 @@ DNYX's look is **a quiet stage with fast, connected movement**. Most of the fram
 Ten traits identify it:
 
 1. **One object at a time**, small and centred, with a lot of empty space around it.
-2. **Soft off-white or near-black stages.** Never pure white, rarely pure black.
+2. **Soft off-white or near-black stages.** Never pure white, rarely pure black. (For interfaces, Apple uses both: see 27.2.)
 3. **One accent colour**, and it appears mainly *while something moves*.
 4. **Containers change shape** instead of cutting to a new one.
 5. **Cuts land on the fastest frame**, so nobody sees them.

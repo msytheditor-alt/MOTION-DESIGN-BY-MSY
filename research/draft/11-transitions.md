@@ -67,6 +67,8 @@ One shape becomes another: a pill becomes a panel, a card becomes a pill, an ico
 
 ## 11.4 Dialogs and sheets
 
+Current iPhone sizes, and how a sheet changes shape as it rises, are in 27.7. The Dynamic Island has its own rules in 27.8.
+
 | | Dialog | Sheet |
 |---|---|---|
 | Enter | Opacity, scale 0.96 to 1, 250 ms | Slides from the edge, 400 ms, sheet curve |

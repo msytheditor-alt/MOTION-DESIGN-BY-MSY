@@ -66,7 +66,7 @@ Both states sit in the same grid cell. The old one shrinks and blurs while the n
   exit={{ y: "100%", transition: { duration: 0.25, ease: [0.32, 0.72, 0, 1] } }} transition={spring.sheet} />
 ```
 
-If it can be dragged, close it when it is thrown faster than about 500 px/s or dragged past half its height.
+If it can be dragged, close it when it is thrown faster than about 500 px/s or dragged 25% of its height (9.6).
 
 ### E. Make room, then arrive
 
